@@ -608,6 +608,9 @@
 .pointer-events-none {
   pointer-events: none;
 }
+.invisible {
+  visibility: hidden;
+}
 .visible {
   visibility: visible;
 }
@@ -1669,6 +1672,9 @@
   --tw-scale-z: 95%;
   scale: var(--tw-scale-x) var(--tw-scale-y);
 }
+.active\:scale-\[0\.98\]:active {
+  scale: 0.98;
+}
 @media (width >= 48rem) {
   .md\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2149,7 +2155,7 @@
   </div>
 
   <div id="backupModal" class="vl-modal" style="z-index:130;align-items:center;padding:20px;"><div class="vl-card w-full max-w-xs p-5 space-y-3 text-center"><div class="text-3xl">🗂️</div><h3 class="text-base font-extrabold">Daily Backup</h3><p class="text-xs text-slate-500 dark:text-slate-400" id="backupMsg"></p><div class="flex gap-2"><button type="button" id="backupLaterBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold border-0 cursor-pointer">Not now</button><button type="button" id="backupAllowBtn" class="flex-1 py-2.5 rounded-xl vl-hero text-white text-xs font-bold border-0 cursor-pointer">Allow</button></div></div></div>
-  <div id="tourModal" class="vl-modal" style="z-index:128;align-items:center;padding:20px;"><div class="vl-card w-full max-w-xs p-6 space-y-3 text-center"><div class="text-4xl">🧭</div><h3 class="text-base font-extrabold">Start guided tour?</h3><p class="text-xs text-slate-500 dark:text-slate-400">A quick walk through the app. It is offered only once.</p><div class="flex gap-2"><button type="button" id="tourNoBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold border-0 cursor-pointer">Cancel</button><button type="button" id="tourGoBtn" class="flex-1 py-2.5 rounded-xl vl-hero text-white text-xs font-bold border-0 cursor-pointer">Continue</button></div></div></div>
+  <div id="tourModal" class="vl-modal" style="z-index:128;align-items:center;padding:20px;"><div class="vl-card w-full max-w-xs p-6 space-y-3 text-center"><div class="text-4xl">🧭</div><h3 class="text-base font-extrabold">Let's take a quick tour</h3><p class="text-xs text-slate-500 dark:text-slate-400">A short walk through the app before you start.</p><div class="flex gap-2"><button type="button" id="tourGoBtn" class="flex-1 py-2.5 rounded-xl vl-hero text-white text-xs font-bold border-0 cursor-pointer">Start tour</button></div></div></div>
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] px-4 py-2.5 rounded-full text-xs font-bold bg-[#14192d] text-white dark:bg-[var(--a)] shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
   <div id="actionPopover" class="vl-action-pop"></div>
 
@@ -2234,12 +2240,12 @@
 
         <div id="homeBankCarousel" class="vl-track no-scrollbar"></div>
 
-        <div class="grid grid-cols-5 gap-1 text-center">
-          <button type="button" data-goto="savings" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-teal-600 dark:text-teal-400 border border-teal-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span><span class="text-[10.5px] font-bold">Savings</span></button>
-          <button type="button" data-goto="loans" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-rose-500 border border-rose-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v10M9.5 9.5a2.5 2.5 0 015 0c0 2-5 2-5 4a2.5 2.5 0 005 0"/></svg></span><span class="text-[10.5px] font-bold">Loans</span></button>
-          <button type="button" data-goto="autopays" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-purple-500 border border-purple-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 18.4A9 9 0 0018.4 18.4M18.4 5.6A9 9 0 005.6 5.6"/></svg></span><span class="text-[10.5px] font-bold">Auto Pay</span></button>
+        <div class="grid grid-cols-5 gap-1 text-center items-start">
+          <button type="button" data-goto="savings" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-teal-600 dark:text-teal-400 border border-teal-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcSav">Savings</span><span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums leading-tight whitespace-nowrap -mt-1" id="haSav">₹0</span></button>
+          <button type="button" data-goto="loans" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-rose-500 border border-rose-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v10M9.5 9.5a2.5 2.5 0 015 0c0 2-5 2-5 4a2.5 2.5 0 005 0"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcLoan">Loans</span><span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums leading-tight whitespace-nowrap -mt-1" id="haLoan">₹0</span></button>
+          <button type="button" data-goto="autopays" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-purple-500 border border-purple-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 18.4A9 9 0 0018.4 18.4M18.4 5.6A9 9 0 005.6 5.6"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcAp">Auto Pay</span><span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums leading-tight whitespace-nowrap -mt-1" id="haAp">₹0</span></button>
           <button type="button" data-goto="all-cards" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-[var(--a)] dark:text-[var(--al)] border border-[var(--a)]/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path stroke-linecap="round" d="M3 10h18M7 15h4"/></svg></span><span class="text-[10.5px] font-bold">All Cards</span></button>
-          <button type="button" data-goto="income" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-emerald-600 border border-emerald-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><span class="text-[10.5px] font-bold">Income</span></button>
+          <button type="button" data-goto="income" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-emerald-600 border border-emerald-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcInc">Income</span><span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums leading-tight whitespace-nowrap -mt-1" id="haInc">₹0</span></button>
         </div>
 
 
@@ -2566,8 +2572,9 @@
           <input type="hidden" id="editApId" />
           <input id="apAmtInp" type="number" step="any" min="1" required placeholder="Amount" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold" />
           <input id="apTitleInp" required placeholder="Title (e.g., Rent, Nifty SIP, Gold)" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" />
-          <div><input id="apDayInp" type="number" min="1" max="31" value="1" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" /><div class="text-[10px] text-slate-400 mt-0.5 pl-1">Day of month (1–31)</div></div>
+          <div class="grid grid-cols-2 gap-2 items-start"><div id="apWhenMount"></div><div><div id="apDayWrap"><input id="apDayInp" type="number" min="1" max="31" value="1" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" /><div class="text-[10px] text-slate-400 mt-0.5 pl-1">Day of month (1–31)</div></div><div id="apDateWrap" class="hidden"><input id="apDateInp" type="date" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" /><div class="text-[10px] text-slate-400 mt-0.5 pl-1">Payment date</div></div></div></div>
           <div class="grid grid-cols-2 gap-2"><div id="apModeMount"></div><div id="apCatMount"></div></div>
+          <div id="apSavRow" class="hidden grid-cols-2 gap-2.5"><div id="apSavKindMount"></div><div id="apSavPickMount"></div></div>
           <label id="apDebitWrap" class="hidden items-center gap-2 text-xs font-semibold"><input id="apDebitChk" type="checkbox" checked class="rounded accent-[var(--a)]" /> Debit from bank account every month</label>
           <div id="apAssetMount"></div>
           <button type="submit" id="apSubmitBtn" class="w-full py-2.5 rounded-xl vl-hero text-white text-xs font-bold">Add Auto-Pay</button>
@@ -2628,6 +2635,7 @@
       <input id="txAmtInp" type="number" step="any" min="1" required placeholder="Amount" class="w-full px-3.5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-base font-bold" /><input id="txDateInp" type="date" required class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm" />
       <input id="txNoteInp" placeholder="Note / Description" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm" />
       <div class="grid grid-cols-2 gap-2.5"><div id="txCatMount"></div><div id="txPayMount"></div></div>
+      <div id="txSavRow" class="hidden grid-cols-2 gap-2.5"><div id="txSavKindMount"></div><div id="txSavPickMount"></div></div>
       <label id="txDebitWrap" class="hidden items-center gap-2 text-xs font-semibold"><input id="txDebitChk" type="checkbox" checked class="rounded accent-[var(--a)]" /> Debit from bank account (untick to only track it under the bank)</label>
       <div id="txCardMount" class="hidden"></div><div id="txBankMount"></div>
       <button type="submit" id="txSubmitBtn" class="w-full py-3 rounded-2xl vl-hero text-white text-sm font-bold">Add Expense</button>
@@ -4398,7 +4406,7 @@
         state.transactions=[];state.cards=[];state.banks=[];state.people=[];state.splits=[];state.loans=[];state.autopays=[];state.snapshots=[];
       }
       function lockVault(){
-        rememberKey(null); localStorage.removeItem(K.SESSION_TS); forgetState(); document.getElementById('recModal')?.remove(); document.getElementById('secModal')?.remove(); notifPanel.classList.add('hidden'); notifPanel.innerHTML='';
+        try{ if(tour.on)tourEnd(); }catch{} rememberKey(null); localStorage.removeItem(K.SESSION_TS); forgetState(); document.getElementById('recModal')?.remove(); document.getElementById('secModal')?.remove(); notifPanel.classList.add('hidden'); notifPanel.innerHTML='';
         state.navHistory=['home']; showPageDOM('home'); renderAll(); showAuth('login');
       }
       /* Another tab (or an older copy of the app) changed storage: never write stale data back over it */
@@ -4519,7 +4527,7 @@
         editCatId.value=''; catForm.reset(); catEditBanner.classList.add('hidden'); catSubmitBtn.textContent='Add Category';
         editBankId.value=''; bankForm.reset(); bankEditBanner.classList.add('hidden'); bankSubmitBtn.textContent='Add Bank Account';
         editPersonId.value=''; personForm.reset(); renderDoodles('personDoodles','personAvatarInp','🧑'); personEditBanner.classList.add('hidden'); personSubmitBtn.textContent='Add Person';
-        editApId.value=''; apForm.reset(); apEditBanner.classList.add('hidden'); apSubmitBtn.textContent='Add Auto-Pay';
+        editApId.value=''; state.apWhen='monthly'; state.apSavKind='fixed'; state.apSavPick=''; apForm.reset(); apEditBanner.classList.add('hidden'); apSubmitBtn.textContent='Add Auto-Pay';
         editIncId.value=''; incForm.reset(); incDateInp.value=''; incEditBanner.classList.add('hidden');
         editLoanId.value=''; loanForm.reset(); loanEditBanner.classList.add('hidden'); loanSubmitBtn.textContent='Add Loan';
         splitEditId.value=''; splitInlineForm.reset(); state.splitSelectedIds=[]; splitSelectedSummary.textContent='No users selected'; splitSharePreview.textContent='Tap Select Users to split'; splitCancelEditBtn.classList.add('hidden'); splitFormTitle.textContent='New Split'; splitSubmitBtn.textContent='Add Split';
@@ -4530,6 +4538,7 @@
       /* Mobile back navigation inside app (prevents closing app) */
       history.replaceState({ vlPage: 'home' }, '');
       window.addEventListener('popstate', () => {
+        if(tour.on||tourModal.classList.contains('open')){ history.pushState({ vlPage: state.page }, ''); return; }
         if (state.navHistory.length > 1) {
           state.navHistory.pop();
           const prev = state.navHistory[state.navHistory.length - 1] || 'home';
@@ -4617,7 +4626,7 @@
 
       function askDelete(title, msg, onYes, label='Delete') { confirmDeleteBtn.textContent=label; deleteModalTitle.textContent=title; deleteModalMsg.textContent=msg; state.pendingDeleteAction=onYes; deleteModal.classList.add('open'); }
       confirmDeleteBtn.onclick = () => { const act=state.pendingDeleteAction; state.pendingDeleteAction=null; deleteModal.classList.remove('open'); if(act)withUndo(act); };
-      document.querySelectorAll('.vl-modal').forEach(m=>m.addEventListener('click',(e)=>{if(e.target===m){m.classList.remove('open');if(m.id==='txModal'){txEditId.value='';txEditGlow.classList.add('hidden');}}}));
+      document.querySelectorAll('.vl-modal').forEach(m=>m.addEventListener('click',(e)=>{if(e.target===m&&m.id!=='tourModal'){m.classList.remove('open');if(m.id==='txModal'){txEditId.value='';txEditGlow.classList.add('hidden');}}}));
 
       function touchSession() { localStorage.setItem(K.SESSION_TS, String(Date.now())); }
       function updateSessionTimer() {
@@ -4737,14 +4746,16 @@
         const dateOf=d=>`${ym}-${String(d).padStart(2,'0')}`;
         state.autopays.forEach(a=>{
           const day=dayThisMonth(a.day);
-          if(!a.enabled||a.lastPaid===ym||day>today)return;
-          const rec={id:`ap-${ym}-${a.id}`,apId:a.id,type:'expense',amount:num(a.amount),date:dateOf(day),note:`${a.title} (Auto Pay)`,category:a.category||'Auto Pay',paymentMethod:'UPI / Debit Card',bankId:a.assetId,createdAt:Date.now()};
+          if(!a.enabled)return;
+          if(a.once){ if(a.done||a.once>todayISO())return; } else if(a.lastPaid===ym||day>today)return;
+          const rec={id:a.once?`apx-${a.id}-${a.once}`:`ap-${ym}-${a.id}`,apId:a.id,type:'expense',amount:num(a.amount),date:a.once||dateOf(day),note:`${a.title} (Auto Pay)`,category:a.category||'Auto Pay',paymentMethod:'UPI / Debit Card',bankId:a.assetId,createdAt:Date.now()};
           if(a.mode==='Credit Card')Object.assign(rec,{paymentMethod:'Credit Card',bankId:'',cardId:a.assetId,cardName:state.cards.find(c=>c.id===a.assetId)?.name||''});
-          if(a.mode==='Savings'){rec.type='savings';rec.debitBank=a.debitBank!==false;if(!rec.debitBank)rec.paymentMethod='';}
+          if(a.mode==='Savings'){rec.type='savings';rec.savKind=a.savKind||'recurring';
+            if(rec.savKind==='recurring')rec.savId=a.savId||'ap:'+a.id; else delete rec.savId;rec.debitBank=a.debitBank!==false;if(!rec.debitBank)rec.paymentMethod='';}
           if(a.mode==='Income'){rec.type='income';rec.paymentMethod='Bank / Cash';}
           const err=(a.mode==='Income'&&!state.banks.some(b=>b.id===a.assetId))?'Select a bank account':problem([rec]);
           if(err){a.failed={ym,reason:err};return;}
-          state.transactions.push(rec);a.lastPaid=ym;delete a.failed;added++;
+          state.transactions.push(rec);a.lastPaid=ym;if(a.once)a.done=a.once;delete a.failed;added++;
         });
         state.loans.forEach(l=>{
           const day=dayThisMonth(l.day), amt=Math.round(Math.min(num(l.emi),loanLeft(l)));
@@ -4761,6 +4772,13 @@
       function dueBadge(item, enabled){
         const ym=curYM(), mon=MONTHS[new Date().getMonth()], day=dayThisMonth(item.day);
         const pill=(cls,txt)=>`<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${cls}">${txt}</span>`;
+        if(item.once){
+          const d=new Date(item.once+'T00:00:00'), txt=`${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+          if(item.done)return pill('bg-emerald-100 text-emerald-700',`Completed ${txt}`);
+          if(!enabled)return pill('bg-slate-200 text-slate-600','Off');
+          if(item.failed&&item.once<=todayISO())return pill('bg-rose-100 text-rose-700',`Failed: ${esc(item.failed.reason)}`);
+          return pill('text-amber-500',`<span class="vl-glow-dot"></span>Scheduled ${txt}`);
+        }
         if(item.lastPaid===ym)return pill('bg-emerald-100 text-emerald-700',`Paid for ${mon}`);
         if(!enabled)return pill('bg-slate-200 text-slate-600',item.lastPaid?`Paid for ${ymLabel(item.lastPaid)}`:'Off');
         if(item.failed?.ym===ym&&day<=new Date().getDate())return pill('bg-rose-100 text-rose-700',`Failed: ${esc(item.failed.reason)}`);
@@ -4948,10 +4966,10 @@
         bdMonthTitle.textContent=`${ymLabel(ym)} Transactions`;
         bdMonthCredit.textContent=fmt(total(txs.filter(t=>t.type==='income')));
         bdMonthDebit.textContent=fmt(total(txs.filter(t=>t.type!=='income')));
-        const row=(name,type,title,sub,amt)=>`<div class="vl-card p-3.5 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">${catChip(name,type)}<div class="min-w-0"><div class="text-sm font-bold truncate">${esc(title)}</div><div class="text-[11px] text-slate-400">${sub}</div></div></div><span class="text-sm font-extrabold tabular-nums shrink-0">${amt}</span></div>`;
-        if(state.bdTab==='sav') bankDetailTxList.innerHTML=sav.map(t=>row(t.category,'savings',t.note||t.category,`${esc(t.category)} · ${dayLabel(t.date)} · ${isSavOnly(t)?'not debited':'debited'}`,fmt(netSavingsAmt(t)))).join('');
+        const row=(name,type,title,sub,amt,go='')=>`<div ${go?`role="button" tabindex="0" data-bd-go="${esc(go)}"`:''} class="vl-card p-3.5 flex items-center justify-between gap-3 ${go?'cursor-pointer active:scale-[0.98] transition-transform':''}"><div class="flex items-center gap-3 min-w-0">${catChip(name,type)}<div class="min-w-0"><div class="text-sm font-bold truncate">${esc(title)}</div><div class="text-[11px] text-slate-400">${sub}</div></div></div><span class="text-sm font-extrabold tabular-nums shrink-0">${amt}${go?' <span class="text-slate-400">&rsaquo;</span>':''}</span></div>`;
+        if(state.bdTab==='sav') bankDetailTxList.innerHTML=sav.map(t=>row(t.category,'savings',t.note||t.category,`${esc(t.category)} · ${dayLabel(t.date)} · ${isSavOnly(t)?'not debited':'debited'}`,fmt(netSavingsAmt(t)),'sav:'+t.id)).join('');
         else if(state.bdTab==='loan') bankDetailTxList.innerHTML=loans.map(l=>row(l.loanType==='EMI'?'EMI':'Loan','expense',l.name,`${esc(l.loanType||'Loan')} · paid ${fmt(l.paid)} of ${fmt(l.total)}`,`${fmt(loanLeft(l))} left`)).join('');
-        else if(state.bdTab==='ap') bankDetailTxList.innerHTML=aps.map(a=>row(a.category,a.mode==='Income'?'income':'expense',a.title,`Day ${esc(a.day)} · ${esc(a.mode)} · ${a.enabled?'on':'off'}`,fmt(a.amount))).join('');
+        else if(state.bdTab==='ap') bankDetailTxList.innerHTML=aps.map(a=>row(a.category,a.mode==='Income'?'income':'expense',a.title,`${a.once?'One time':'Day '+esc(a.day)} · ${esc(a.mode)} · ${a.enabled?'on':'off'}`,fmt(a.amount),'ap:'+a.id)).join('');
         else bankDetailTxList.innerHTML=txs.length?renderGroupedByMonth(txs,false):emptyState('tx',`No transactions in ${ymLabel(ym)}.`,'Add an expense','data-empty-add="expense"');
       }
 
@@ -5083,8 +5101,58 @@
 
       /* Savings page: net savings = amount - spentAmount */
       function netSavingsAmt(t){ return Math.max(0,(Number(t.amount)||0)-(Number(t.spentAmount)||0)); }
+      /* A recurring saving is many deposits shown as one. Older auto pay records join by their auto pay. */
+      const savKey = t => t.savKind==='fixed' ? t.id : (t.savId || (t.apId ? 'ap:'+t.apId : t.id));
+      const savName = t => String(t.savName || t.note || t.category).replace(/ \(Auto Pay\)$/,'');
+      function savGroups(cat){
+        const map=new Map();
+        state.transactions.filter(t=>t.type==='savings'&&t.category===cat).forEach(t=>{const k=savKey(t);(map.get(k)||map.set(k,[]).get(k)).push(t);});
+        return [...map].map(([key,rows])=>{
+          rows.sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.createdAt||0)-(b.createdAt||0));
+          const sum=f=>rows.reduce((s,t)=>s+f(t),0);
+          return {key,rows,name:savName(rows[0]),recurring:rows.length>1||rows.some(t=>t.savKind==='recurring'||(t.apId&&t.savKind!=='fixed')),
+            saved:sum(t=>num(t.amount)),spent:sum(t=>num(t.spentAmount)),net:sum(netSavingsAmt),last:rows[rows.length-1].date};
+        }).sort((a,b)=>String(b.last).localeCompare(String(a.last)));
+      }
+      function savGroupHTML(g,done){
+        const t=g.rows[g.rows.length-1], esc1=esc(g.key);
+        const spentBtn=done?'<span class="text-[10px] font-bold">Completed</span>':`<button type="button" data-sav-spent="${esc1}" class="px-3.5 py-1.5 rounded-xl vl-hero text-white text-xs font-bold shadow">Spent</button>`;
+        const head=`<div class="flex items-center justify-between gap-2"><div class="text-base font-extrabold truncate">${esc(g.name)}${g.recurring?' <span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--a)]/15 text-[var(--a)] dark:text-[var(--al)] uppercase">Recurring</span>':''}</div><div class="text-base font-extrabold text-teal-600 dark:text-teal-400 tabular-nums shrink-0">${fmt(g.net)}</div></div>`;
+        const foot=more=>`<div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400"><span>Spent: <strong>${fmt(g.spent)}</strong></span><div class="flex items-center gap-2">${spentBtn}${more}</div></div>`;
+        if(!g.recurring) return `<div class="vl-card p-4 space-y-2.5 ${done?'vl-done':''}" data-sav-key="${esc1}">${head}<div class="text-[11px] text-slate-400">${esc(t.date||'')} · ${esc(sourceLabel(t))} · Saved ${fmt(t.amount)}</div>${foot(`<button type="button" data-tx-more="${esc(t.id)}" class="vl-more-btn">${SVG_MORE}</button>`)}</div>`;
+        const rows=[...g.rows].reverse().map(r=>`<div class="vl-card px-3 py-2 flex items-center justify-between gap-2"><span class="text-[11px] text-slate-400">${esc(r.date||'')} · ${esc(sourceLabel(r))}</span><span class="text-xs font-bold tabular-nums">${fmt(r.amount)}</span><button type="button" data-tx-more="${esc(r.id)}" class="vl-more-btn">${SVG_MORE}</button></div>`).join('');
+        return `<div class="vl-card p-4 space-y-2.5 ${done?'vl-done':''}" data-sav-group="${esc1}" data-sav-key="${esc1}">${head}<div class="text-[11px] text-slate-400">${g.rows.length} deposit${g.rows.length>1?'s':''} · Saved ${fmt(g.saved)} · last ${esc(g.last||'')}</div>${foot('')}<details data-sav-hist="${esc1}" ${state.savOpen===g.key?'open':''}><summary class="text-xs font-bold text-[var(--a)] dark:text-[var(--al)] cursor-pointer">History</summary><div class="space-y-1.5 pt-2">${rows}</div></details></div>`;
+      }
+      document.addEventListener('toggle',e=>{const k=e.target.dataset?.savHist; if(k!==undefined){ if(e.target.open)state.savOpen=k; else if(state.savOpen===k)state.savOpen=''; }},true);
+      /* open the page that owns a record and point to it, without editing */
+      function showRecord(go){
+        const [kind,...rest]=go.split(':'), id=rest.join(':');
+        const flash=el=>{ if(!el)return; el.scrollIntoView({block:'center',behavior:'smooth'}); el.animate([{boxShadow:'0 0 0 3px var(--a)'},{boxShadow:'0 0 0 3px var(--a)',offset:.7},{boxShadow:'0 0 0 0 transparent'}],1800); };
+        if(kind==='ap'){ gotoPage('autopays'); setTimeout(()=>flash(apList.querySelector(`[data-toggle-ap="${CSS.escape(id)}"]`)?.closest('.vl-card')),350); return; }
+        const t=state.transactions.find(x=>x.id===id); if(!t)return;
+        gotoPage('savings');
+        setTimeout(()=>{ const key=savKey(t), g=savGroups(t.category).find(x=>x.key===key);
+          state.savTab=t.category; state.savView=g&&Math.round(g.net)<=0?'done':'active'; renderSavingsPage();
+          savingsPillsRow.querySelector(`[data-savpill="${CSS.escape(t.category)}"]`)?.scrollIntoView({inline:'center',block:'nearest'});
+          flash(savingsCardsList.querySelector(`[data-sav-key="${CSS.escape(key)}"]`)); },350);
+      }
+      document.addEventListener('click',e=>{const r=e.target.closest('[data-bd-go]'); if(r)showRecord(r.dataset.bdGo);});
+      document.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest?.('[data-bd-go]'); if(r)showRecord(r.dataset.bdGo);}});
+      /* counts and totals under the Home icons */
+      function renderHomeCounts(){
+        const set=(id,amt)=>{const a=document.getElementById('ha'+id); if(a) a.textContent=fmt(amt);};
+        const cats=[...new Set(state.transactions.filter(t=>t.type==='savings').map(t=>t.category))];
+        const sav=cats.flatMap(savGroups).filter(g=>Math.round(g.net)>0);
+        set('Sav',sav.reduce((s,g)=>s+g.net,0));
+        const loans=state.loans.filter(l=>Math.round(loanLeft(l))>0);
+        set('Loan',loans.reduce((s,l)=>s+loanLeft(l),0));
+        const aps=state.autopays.filter(a=>a.enabled&&!a.done&&a.mode!=='Income');
+        set('Ap',aps.reduce((s,a)=>s+num(a.amount),0));
+        const inc=state.transactions.filter(t=>isIncome(t)&&t.date?.startsWith(curYM()));
+        set('Inc',total(inc));
+      }
       function apCardHTML(a){
-        return`<div class="vl-card p-4 flex items-center justify-between gap-2">${catChip(a.category,a.mode==='Income'?'income':'expense','w-10 h-10')}<div class="min-w-0 flex-1 space-y-1"><div class="text-sm font-extrabold truncate">${esc(a.title)}</div><div class="text-xs text-slate-400">Day ${esc(a.day)} · ${esc(a.mode)} · ${esc(a.category)} · ${fmt(a.amount)}</div><div>${dueBadge(a,a.enabled)}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" data-toggle-ap="${esc(a.id)}" class="vl-switch ${a.enabled?'on':''}"></button><button type="button" data-ap-more="${esc(a.id)}" class="vl-more-btn">${SVG_MORE}</button></div></div>`;
+        return`<div class="vl-card p-4 flex items-center justify-between gap-2">${catChip(a.category,a.mode==='Income'?'income':'expense','w-10 h-10')}<div class="min-w-0 flex-1 space-y-1"><div class="text-sm font-extrabold truncate">${esc(a.title)}</div><div class="text-xs text-slate-400">${a.once?'One time':'Day '+esc(a.day)} · ${esc(a.mode)} · ${esc(a.category)} · ${fmt(a.amount)}</div><div>${dueBadge(a,a.enabled)}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" data-toggle-ap="${esc(a.id)}" class="vl-switch ${a.enabled?'on':''} ${a.once&&a.done?'hidden':''}"></button><button type="button" data-ap-more="${esc(a.id)}" class="vl-more-btn">${SVG_MORE}</button></div></div>`;
       }
       function renderIncome(){
         const cats=catsOf('income').map(c=>({label:c.name,value:c.name}));
@@ -5100,6 +5168,18 @@
         incMonthTotal.textContent=fmt(total(list.filter(t=>t.date?.startsWith(curYM()))));
         incApList.innerHTML=state.autopays.filter(a=>a.mode==='Income').map(apCardHTML).join('')||'<div class="vl-card p-4 text-center text-xs text-slate-400">No auto income yet.</div>';
         incList.innerHTML=list.length?renderGroupedByMonth(list,true,true):emptyState('tx','No income recorded yet.','Add your first income','data-empty-focus="incAmtInp"');
+      }
+      /* dropdowns shared by the add form and the auto pay form */
+      function savPickers(p, cat, show_, exclude){
+        const row=document.getElementById(p+'SavRow'), kind=p+'SavKind', pick=p+'SavPick';
+        row.classList.toggle('hidden',!show_); row.classList.toggle('grid',show_);
+        if(!show_)return;
+        state[kind]=state[kind]||'fixed';
+        renderCDD(kind+'Mount',[{label:'Fixed',value:'fixed'},{label:'Recurring',value:'recurring'}],state[kind],v=>{state[kind]=v;savPickers(p,cat,true,exclude);});
+        const opts=savGroups(cat).filter(g=>g.key!==exclude).map(g=>({label:`${g.name} (${fmt(g.net)})`,value:g.key}));
+        if(!opts.some(o=>o.value===state[pick]))state[pick]='';
+        document.getElementById(pick+'Mount').classList.toggle('invisible',state[kind]!=='recurring');
+        renderCDD(pick+'Mount',[{label:'New saving',value:''},...opts],state[pick],v=>{state[pick]=v;});
       }
       function renderSavingsPage(){
         const savSvg={
@@ -5127,8 +5207,8 @@
         renderGoal(); savingsPillsRow.scrollLeft=keepSav;
         const done=state.savView==='done';
         document.querySelectorAll('.savview-btn').forEach(b=>b.classList.toggle('is-active',b.dataset.savview===state.savView));
-        const list=state.transactions.filter(t=>t.type==='savings'&&t.category===state.savTab&&(Math.round(netSavingsAmt(t))<=0)===done).sort(newestFirst);
-        savingsCardsList.innerHTML=list.length?list.map(t=>`<div class="vl-card p-4 space-y-2.5 ${done?'vl-done':''}"><div class="flex items-center justify-between gap-2"><div class="text-base font-extrabold truncate">${esc(t.note||t.category)}</div><div class="text-base font-extrabold text-teal-600 dark:text-teal-400 tabular-nums shrink-0">${fmt(netSavingsAmt(t))}</div></div><div class="text-[11px] text-slate-400">${esc(t.date||'')} · ${esc(sourceLabel(t))} · Saved ${fmt(t.amount)}</div><div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400"><span>Spent: <strong>${fmt(t.spentAmount||0)}</strong></span><div class="flex items-center gap-2">${done?'<span class="text-[10px] font-bold">Completed</span>':`<button type="button" data-sav-spent="${esc(t.id)}" class="px-3.5 py-1.5 rounded-xl vl-hero text-white text-xs font-bold shadow">Spent</button>`}<button type="button" data-tx-more="${esc(t.id)}" class="vl-more-btn">${SVG_MORE}</button></div></div></div>`).join(''):emptyState('savings',`No ${done?'completed':'active'} ${esc(savShort(state.savTab))} savings.`,done?'':'Add savings','data-empty-add="savings"');
+        const list=savGroups(state.savTab).filter(g=>(Math.round(g.net)<=0)===done);
+        savingsCardsList.innerHTML=list.length?list.map(g=>savGroupHTML(g,done)).join(''):emptyState('savings',`No ${done?'completed':'active'} ${esc(savShort(state.savTab))} savings.`,done?'':'Add savings','data-empty-add="savings"');
       }
 
       function renderManage(){
@@ -5153,13 +5233,20 @@
           ? savTypes().map(s=>({label:s,value:s}))
           : state.categories.filter(c=>c.type===(state.apModeVal==='Income'?'income':'expense')&&c.name!==BILL).map(c=>({label:c.name,value:c.name}));
         if(!apCats.some(c=>c.value===state.apCatVal))state.apCatVal=state.categories.find(c=>c.isDefault&&apCats.some(x=>x.value===c.name))?.name||apCats[0]?.value||'';
-        renderCDD('apCatMount',apCats,state.apCatVal,(v)=>{state.apCatVal=v;});
+        renderCDD('apCatMount',apCats,state.apCatVal,(v)=>{state.apCatVal=v;renderManage();});
         const apAssets=state.apModeVal==='Credit Card'?orderedCreditCards(state.cards):activeBanks();
         if(!apAssets.some(x=>x.id===state.apAssetVal))state.apAssetVal=apAssets[0]?.id||'';
         renderCDD('apAssetMount',apAssets.map(x=>({label:state.apModeVal==='Credit Card'?cardLabel(x):x.name,value:x.id})),state.apAssetVal,(v)=>{state.apAssetVal=v;});
 
         const sav=state.apModeVal==='Savings';
+        state.apWhen=state.apWhen||'monthly';
+        renderCDD('apWhenMount',[{label:'Every month',value:'monthly'},{label:'One time',value:'once'}],state.apWhen,v=>{state.apWhen=v;renderManage();});
+        const once=state.apWhen==='once';
+        apDayWrap.classList.toggle('hidden',once); apDateWrap.classList.toggle('hidden',!once);
+        if(once){ if(!apDateInp.value)apDateInp.value=todayISO(); apDateInp.min=todayISO(); }
+        apDebitChk.parentElement.lastChild.textContent=once?' Debit from bank account':' Debit from bank account every month';
         apDebitWrap.classList.toggle('hidden',!sav); apDebitWrap.classList.toggle('flex',sav);
+        savPickers('ap',state.apCatVal,sav);
         apAssetMount.classList.remove('hidden');
 
         renderCDD('loanTypeMount',LOAN_TYPES.map(v=>({label:v,value:v})),state.loanTypeVal,(v)=>{state.loanTypeVal=v;renderManage();});
@@ -5347,7 +5434,7 @@
           return list.length?'Pending splits:'+ul(list):(e.person?`${esc(e.person.name)} has nothing pending.`:'No pending splits. Everyone has paid.');
         }
         if(e.ap||/auto ?pay|upcoming|recurring|scheduled|\bfail(ed)?\b/.test(q)){
-          const list=(e.ap?[e.ap]:state.autopays).map(a=>`${esc(a.title)}: ${rupees(a.amount)} on day ${esc(a.day)} (${esc(a.mode)}) ${dueBadge(a,a.enabled)}`);
+          const list=(e.ap?[e.ap]:state.autopays).map(a=>`${esc(a.title)}: ${rupees(a.amount)} ${a.once?'one time':'on day '+esc(a.day)} (${esc(a.mode)}) ${dueBadge(a,a.enabled)}`);
           state.loans.filter(l=>l.autoDebit&&Math.round(loanLeft(l))>0&&!e.ap).forEach(l=>list.push(`${esc(l.name)}: ${rupees(l.emi)} on day ${esc(l.day)} (${esc(l.loanType)}) ${dueBadge(l,true)}`));
           return list.length?'Auto payments:'+ul(list):'No auto pays are set up.';
         }
@@ -5462,7 +5549,7 @@
         return (map.find(m=>m[0].test(s))||[,'Analyzing features…'])[1];
       }
 
-      function renderAll(){ syncProfileUI();renderIncome(); renderHome(); renderVaultMind(); renderAnalytics(); renderBankDetail(); renderTransactions(); renderSplits(); renderCards(); renderAllCardsPage(); renderSavingsPage(); renderManage(); dailyBackupSwitch.classList.toggle('on', localStorage.getItem(K.BACKUP_ON)==='true'); }
+      function renderAll(){ syncProfileUI();renderHomeCounts();renderIncome(); renderHome(); renderVaultMind(); renderAnalytics(); renderBankDetail(); renderTransactions(); renderSplits(); renderCards(); renderAllCardsPage(); renderSavingsPage(); renderManage(); dailyBackupSwitch.classList.toggle('on', localStorage.getItem(K.BACKUP_ON)==='true'); }
 
       const isBillForm = () => txTypeVal.value==='expense' && state.txCatVal===BILL;
       const show = (el,on,flex) => { el.classList.toggle('hidden',!on); if(flex)el.classList.toggle('flex',on); };
@@ -5479,6 +5566,7 @@
         const debit=type!=='savings'||txDebitChk.checked;
         const viaCard=type==='expense'&&!bill&&state.txPayVal==='Credit Card';
         show(txDebitWrap,type==='savings',true);
+        savPickers('tx',state.txCatVal,type==='savings',txEditId.value?savKey(state.transactions.find(t=>t.id===txEditId.value)||{}):undefined);
         show(txPayMount,type!=='income'&&!bill&&debit);
         show(txCardMount,bill||viaCard);
         show(txBankMount,bill||!viaCard);
@@ -5515,6 +5603,8 @@
         state.txBankVal=bankSide?.bankId||tx?.bankId||state.activeBankId||'';
         state.txCardVal=tx?.cardId||preset?.cardId||state.activeCardId||'';
         txDebitChk.checked=tx?tx.debitBank!==false:true;
+        { const own=tx&&tx.type==='savings'?savKey(tx):'', rec=!!own&&(tx.savKind==='recurring'||(tx.apId&&tx.savKind!=='fixed')||own!==tx.id);
+          state.txSavKind=rec?'recurring':'fixed'; state.txSavPick=rec&&own!==tx.id&&state.transactions.some(t=>t!==tx&&t.type==='savings'&&savKey(t)===own)?own:''; }
         txAmtInp.value=tx?tx.amount:(preset?.amount||''); txDateInp.value=tx?tx.date:todayISO(); txNoteInp.value=tx?tx.note:'';
         quickInp.value='';
         show(txTabs,!tx&&type!=='income');
@@ -5540,6 +5630,14 @@
             paymentMethod:viaCard?'Credit Card':(!debit?'':(f.type==='income'?'Bank / Cash':f.paymentMethod)),
             bankId:viaCard?'':f.bankId,cardId:viaCard?f.cardId:'',cardName:viaCard?(state.cards.find(c=>c.id===f.cardId)?.name||''):'',createdAt:old?.createdAt||Date.now()};
           delete rec.groupId;
+          if(f.type==='savings'&&f.savKind){
+            const oldKey=old&&old.type==='savings'?savKey(old):'';
+            const others=oldKey&&state.transactions.filter(t=>t!==old&&t.type==='savings'&&savKey(t)===oldKey);
+            rec.savKind=f.savKind; delete rec.savName;
+            if(f.savKind==='fixed'){ delete rec.savId; }
+            else if(f.savPick){ const g=savGroups(rec.category).find(x=>x.key===f.savPick); rec.savId=f.savPick; if(g){rec.savName=g.name; if(!f.note)rec.note=g.name;} }
+            else rec.savId=others&&others.some(t=>t.category===rec.category)?oldKey:rec.id;   /* stays with its own saving */
+          }
           if(f.type==='savings'){rec.debitBank=debit;if(amount<Math.round(num(rec.spentAmount)))return `Already spent ${fmt(rec.spentAmount)} from this saving`;}
           if(f.type==='income'&&!rec.bankId)return 'Select a bank account';
           records=[rec];
@@ -5665,7 +5763,7 @@
         const catMore=e.target.closest('[data-cat-more]');if(catMore){const id=catMore.dataset.catMore,isBank=state.catTab==='bank',c=(isBank?state.bankNames:state.categories).find(x=>x.id===id);if(!c)return;openActionPopover(catMore,[{idx:0,label:'Edit',icon:SVG_EDIT,onClick:()=>{if(!isBank&&c.name===BILL)return toast('This category is used by bill payments');editCatId.value=c.id;catNameInp.value=c.name;if(!isBank){catIconInp.value=c.icon;catColorInp.value=c.color;}catEditBanner.classList.remove('hidden');renderManage();window.scrollTo({top:0,behavior:'smooth'});}},{idx:1,label:'Delete',icon:SVG_DEL,danger:true,onClick:()=>{if(!isBank&&c.name===BILL)return toast('This category is used by bill payments');askDelete(isBank?'Delete Bank Name?':'Delete Category?',`Remove "${c.name}" from the list?`,()=>{if(isBank){if(state.banks.some(x=>x.name===c.name)||state.cards.some(x=>x.bankName===c.name))return toast('An account or card uses this bank');state.bankNames=state.bankNames.filter(x=>x.id!==id);}else state.categories=state.categories.filter(x=>x.id!==id);saveLists();renderAll();toast('Deleted');});}}]);return;}
         const bankMore=e.target.closest('[data-bank-more]');if(bankMore){const id=bankMore.dataset.bankMore,b=state.banks.find(x=>x.id===id);openActionPopover(bankMore,[{idx:0,label:'Edit',icon:SVG_EDIT,onClick:()=>{if(!b)return;editBankId.value=b.id;state.bankNameVal=b.name;state.bankAcctTypeVal=b.accountType||'Savings Account';bankAccNoInp.value=b.accNo||'';bankIfscInp.value=b.ifsc||'';bankCustIdInp.value=b.custId||'';bankBalInp.value=Math.round(bankRaw(b));bankColorInp.value=themeOf(b.name,b.color);bankDefaultChk.checked=Boolean(b.isDefault);bankEditBanner.classList.remove('hidden');bankSubmitBtn.textContent='Update Bank';renderManage();}},{idx:1,label:'Delete',icon:SVG_DEL,danger:true,onClick:()=>askDelete('Delete Bank Account?','Remove this account?',()=>{state.banks=state.banks.filter(x=>x.id!==id);save(K.BANK,state.banks);renderAll();toast('Deleted');})}]);return;}
         const personMore=e.target.closest('[data-person-more]');if(personMore){const id=personMore.dataset.personMore,p=state.people.find(x=>x.id===id);openActionPopover(personMore,[{idx:0,label:'Edit',icon:SVG_EDIT,onClick:()=>{if(!p)return;editPersonId.value=p.id;personNameInp.value=p.name;personPhoneInp.value=p.phone||'';renderDoodles('personDoodles','personAvatarInp',p.avatar||'🧑');personEditBanner.classList.remove('hidden');personSubmitBtn.textContent='Update';}},{idx:1,label:'Delete',icon:SVG_DEL,danger:true,onClick:()=>askDelete('Delete Contact?','Remove this person?',()=>{state.people=state.people.filter(x=>x.id!==id);save(K.PEOPLE,state.people);renderManage();toast('Deleted');})}]);return;}
-        const apMore=e.target.closest('[data-ap-more]');if(apMore){const id=apMore.dataset.apMore,a=state.autopays.find(x=>x.id===id);openActionPopover(apMore,[{idx:0,label:'Edit',icon:SVG_EDIT,onClick:()=>{if(!a)return;if(state.page==='income'){editIncId.value=a.id;incAmtInp.value=a.amount;incTitleInp.value=a.title;incDayInp.value=a.day;incAutoChk.checked=true;state.incCatVal=a.category;state.incBankVal=a.assetId;incEditBanner.classList.remove('hidden');renderIncome();window.scrollTo({top:0,behavior:'smooth'});return;}editApId.value=a.id;apTitleInp.value=a.title;apAmtInp.value=a.amount;apDayInp.value=a.day;state.apModeVal=a.mode;state.apCatVal=a.category;state.apAssetVal=a.assetId;apDebitChk.checked=a.debitBank!==false;apEditBanner.classList.remove('hidden');apSubmitBtn.textContent='Update';renderManage();}},{idx:1,label:'Delete',icon:SVG_DEL,danger:true,onClick:()=>askDelete('Delete Auto-Pay?','Remove this rule?',()=>{state.autopays=state.autopays.filter(x=>x.id!==id);save(K.AP,state.autopays);renderAll();toast('Deleted');})}]);return;}
+        const apMore=e.target.closest('[data-ap-more]');if(apMore){const id=apMore.dataset.apMore,a=state.autopays.find(x=>x.id===id);openActionPopover(apMore,[{idx:0,label:'Edit',icon:SVG_EDIT,onClick:()=>{if(!a)return;if(state.page==='income'&&!a.once){editIncId.value=a.id;incAmtInp.value=a.amount;incTitleInp.value=a.title;incDayInp.value=a.day;incAutoChk.checked=true;state.incCatVal=a.category;state.incBankVal=a.assetId;incEditBanner.classList.remove('hidden');renderIncome();window.scrollTo({top:0,behavior:'smooth'});return;}if(state.page!=='autopays')gotoPage('autopays');editApId.value=a.id;state.apWhen=a.once?'once':'monthly';apDateInp.value=a.once||'';apTitleInp.value=a.title;apAmtInp.value=a.amount;apDayInp.value=a.day;state.apModeVal=a.mode;state.apCatVal=a.category;state.apAssetVal=a.assetId;apDebitChk.checked=a.debitBank!==false;state.apSavKind=a.savKind||'recurring';state.apSavPick=a.savId||'';apEditBanner.classList.remove('hidden');apSubmitBtn.textContent='Update';renderManage();}},{idx:1,label:'Delete',icon:SVG_DEL,danger:true,onClick:()=>askDelete('Delete Auto-Pay?','Remove this rule?',()=>{state.autopays=state.autopays.filter(x=>x.id!==id);save(K.AP,state.autopays);renderAll();toast('Deleted');})}]);return;}
         const loanMore=e.target.closest('[data-loan-more]');if(loanMore){const id=loanMore.dataset.loanMore,l=state.loans.find(x=>x.id===id);openActionPopover(loanMore,[{idx:0,label:'Edit',icon:SVG_EDIT,onClick:()=>{if(!l)return;editLoanId.value=l.id;loanNameInp.value=l.name;state.loanTypeVal=l.loanType||'Loan';state.loanCardVal=l.cardId||'';state.loanBankVal=l.bankId||'';loanAutoChk.checked=!!l.autoDebit;loanEmiInp.value=l.emi||'';loanDayInp.value=l.day||'';loanTotalInp.value=l.total;loanPaidInp.value=l.paid;loanEditBanner.classList.remove('hidden');loanSubmitBtn.textContent='Update';renderManage();}},{idx:1,label:'Delete',icon:SVG_DEL,danger:true,onClick:()=>askDelete('Delete Loan?','Remove this loan?',()=>{state.loans=state.loans.filter(x=>x.id!==id);save(K.LOAN,state.loans);renderManage();toast('Deleted');})}]);return;}
 
         const ss=e.target.closest('[data-sav-spent]');if(ss){ssTxId.value=ss.dataset.savSpent;ssDateInp.value=todayISO();ssAmtInp.value='';ssNoteInp.value='';state.ssBankVal=activeBanks()[0]?.id||'';renderCDD('ssBankMount',activeBanks().map(b=>({label:b.name,value:b.id})),state.ssBankVal,(v)=>{state.ssBankVal=v;});savSpentModal.classList.add('open');}
@@ -5697,7 +5795,7 @@
       newSavingsBtn.onclick=()=>openTxModal(null,{type:'savings',category:state.savTab});
       txForm.onsubmit=(e)=>{
         e.preventDefault();
-        const err=saveEntry({id:txEditId.value,type:txTypeVal.value,amount:txAmtInp.value,date:txDateInp.value||todayISO(),note:txNoteInp.value.trim(),category:state.txCatVal,paymentMethod:state.txPayVal,bankId:state.txBankVal,cardId:state.txCardVal,debitBank:txDebitChk.checked});
+        const err=saveEntry({id:txEditId.value,type:txTypeVal.value,amount:txAmtInp.value,date:txDateInp.value||todayISO(),note:txNoteInp.value.trim(),category:state.txCatVal,paymentMethod:state.txPayVal,bankId:state.txBankVal,cardId:state.txCardVal,debitBank:txDebitChk.checked,savKind:state.txSavKind,savPick:state.txSavPick});
         if(err)return showError(txForm,err);
         txModal.classList.remove('open');clearAllEditStates();renderAll();toast('Saved');
       };
@@ -5712,7 +5810,14 @@
       pbFillFullBtn.onclick=()=>{pbAmtInp.value=pbAmtInp.dataset.due||0;};
       payBillForm.onsubmit=(e)=>{e.preventDefault();const err=saveEntry({type:'expense',category:BILL,amount:pbAmtInp.value,date:pbDateInp.value||todayISO(),note:'',cardId:pbCardId.value,bankId:state.pbBankVal});if(err)return showError(payBillForm,err);payBillModal.classList.remove('open');renderAll();toast('Bill paid');};
 
-      savSpentForm.onsubmit=(e)=>{e.preventDefault();const tx=state.transactions.find(x=>x.id===ssTxId.value);if(!tx)return;const amt=Math.round(num(ssAmtInp.value));if(!(amt>0))return toast('Enter an amount');if(amt>Math.round(netSavingsAmt(tx)))return toast(`Only ${fmt(netSavingsAmt(tx))} left in this saving`);tx.spentAmount=num(tx.spentAmount)+amt;(tx.spentLog=tx.spentLog||[]).push({amount:amt,date:ssDateInp.value||todayISO(),note:ssNoteInp.value.trim()});commit();savSpentModal.classList.remove('open');renderAll();toast(Math.round(netSavingsAmt(tx))<=0?'Moved to Completed':'Updated');};
+      savSpentForm.onsubmit=(e)=>{e.preventDefault();
+        const g=state.categories.concat(state.transactions.map(t=>({name:t.category}))).map(c=>c.name).filter((v,n,a)=>a.indexOf(v)===n).flatMap(savGroups).find(x=>x.key===ssTxId.value); if(!g)return;
+        const amt=Math.round(num(ssAmtInp.value)); if(!(amt>0))return toast('Enter an amount');
+        if(amt>Math.round(g.net))return toast(`Only ${fmt(g.net)} left in this saving`);
+        let left=amt;
+        for(const tx of g.rows){ const part=Math.min(left,netSavingsAmt(tx)); if(part<=0)continue;
+          tx.spentAmount=num(tx.spentAmount)+part;(tx.spentLog=tx.spentLog||[]).push({amount:part,date:ssDateInp.value||todayISO(),note:ssNoteInp.value.trim()}); left-=part; if(left<=0)break; }
+        commit();savSpentModal.classList.remove('open');renderAll();toast(Math.round(g.net)-amt<=0?'Moved to Completed':'Updated');};
 
       lpAddBankTxChk.onchange=()=>lpBankMount.classList.toggle('hidden',!lpAddBankTxChk.checked);
       loanPayForm.onsubmit=(e)=>{e.preventDefault();const l=state.loans.find(x=>x.id===lpLoanId.value);if(!l)return;const amt=Math.round(num(lpAmtInp.value));if(!(amt>0))return toast('Enter an amount');if(amt>Math.round(loanLeft(l)))return toast(`Only ${fmt(loanLeft(l))} left to pay`);const recs=loanRecords(l,amt,lpAddBankTxChk.checked?state.lpBankVal:'',`tx-loan-${Date.now()}`);const err=problem(recs);if(err)return showError(loanPayForm,err);state.transactions.push(...recs);l.paid=num(l.paid)+amt;if(num(l.emi)>0&&amt>=num(l.emi)){l.lastPaid=overdueLoan(l)?.ym||curYM();delete l.failed;}commit();loanPayModal.classList.remove('open');renderAll();toast(Math.round(loanLeft(l))<=0?'Fully paid':'Payment recorded');};
@@ -5789,7 +5894,15 @@
       
       personForm.onsubmit=(e)=>{e.preventDefault();const id=editPersonId.value||`p-${Date.now()}`;const rec={id,name:personNameInp.value.trim(),phone:personPhoneInp.value.trim(),avatar:personAvatarInp.value||'🧑'};const i=state.people.findIndex(x=>x.id===id);if(i>=0)state.people[i]=rec;else state.people.push(rec);save(K.PEOPLE,state.people);clearAllEditStates();renderManage();toast('Person saved');};
 
-      apForm.onsubmit=(e)=>{e.preventDefault();const id=editApId.value||`ap-${Date.now()}`;const i=state.autopays.findIndex(x=>x.id===id);const rec={...(state.autopays[i]||{}),id,title:apTitleInp.value.trim(),amount:Math.round(num(apAmtInp.value)),day:Math.min(31,Math.max(1,Math.round(num(apDayInp.value))||1)),mode:state.apModeVal,category:state.apCatVal,assetId:state.apAssetVal,debitBank:apDebitChk.checked,enabled:state.autopays[i]?state.autopays[i].enabled:true};delete rec.failed;if(i>=0)state.autopays[i]=rec;else state.autopays.push(rec);commit();clearAllEditStates();renderAll();toast('Auto-Pay saved');};
+      apForm.onsubmit=(e)=>{e.preventDefault();
+        { const prev=state.autopays.find(x=>x.id===editApId.value), d=apDateInp.value;
+          if(state.apWhen==='once'&&(!d||(d<todayISO()&&d!==prev?.once)))return toast('Pick today or a future date'); }
+        const id=editApId.value||`ap-${Date.now()}`;const i=state.autopays.findIndex(x=>x.id===id);const rec={...(state.autopays[i]||{}),id,title:apTitleInp.value.trim(),amount:Math.round(num(apAmtInp.value)),day:Math.min(31,Math.max(1,Math.round(num(apDayInp.value))||1)),mode:state.apModeVal,category:state.apCatVal,assetId:state.apAssetVal,debitBank:apDebitChk.checked,enabled:state.autopays[i]?state.autopays[i].enabled:true};delete rec.failed;
+        if(rec.mode==='Savings'){rec.savKind=state.apSavKind||'fixed';rec.savId=rec.savKind==='recurring'?(state.apSavPick||''):'';}if(state.apWhen==='once'){
+          const d=apDateInp.value; if(rec.once!==d){delete rec.done;delete rec.lastPaid;}
+          rec.once=d; rec.day=Number(d.slice(8)); }
+        else { delete rec.once; delete rec.done; }
+        if(i>=0)state.autopays[i]=rec;else state.autopays.push(rec);commit();clearAllEditStates();renderAll();toast('Auto-Pay saved');};
       apDebitChk.onchange=renderManage;
       incAutoChk.onchange=()=>{ if(!incAutoChk.checked&&editIncId.value)incAutoChk.checked=true; renderIncome(); };
       cancelIncEditBtn.onclick=()=>{clearAllEditStates();renderAll();};
@@ -5906,13 +6019,15 @@
       function syncStatusBar(){
         let m=document.querySelector('meta[name="theme-color"]');
         if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}
-        let c=getComputedStyle(document.body).backgroundColor;
+        const sp=document.getElementById('splashScreen');
+        let c=sp&&!sp.classList.contains('is-done')?getComputedStyle(document.documentElement).getPropertyValue('--a').trim():getComputedStyle(document.body).backgroundColor;
         if(!c||c==='transparent'||/, ?0\)$/.test(c))c=getComputedStyle(document.documentElement).getPropertyValue('--vl-bg').trim();
         if(c&&m.content!==c)m.content=c;
       }
       const barLater=()=>{syncStatusBar();setTimeout(syncStatusBar,450);};   /* after colour transitions */
       new MutationObserver(barLater).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-accent','data-theme']});
       new MutationObserver(barLater).observe(document.body,{attributes:true,attributeFilter:['class','style']});
+      const spEl=document.getElementById('splashScreen'); if(spEl)new MutationObserver(barLater).observe(spEl,{attributes:true,attributeFilter:['class']});
       barLater();
       homeCalcBtn.onclick=()=>openCalcBtn.onclick();
       openCalcBtn.onclick=()=>{calcModal.classList.add('open');};
@@ -6031,7 +6146,7 @@
         { page:'home', sel:'#fabBtn', demo:true, text:'The <b>+</b> button adds entries. Watch what is inside.' },
         { page:'home', sel:'#page-home [data-goto="savings"]', text:'<b>Savings</b>: your FD, RD, funds, gold and more.' },
         { page:'home', sel:'#page-home [data-goto="loans"]', text:'<b>Loans</b>: track loans, EMIs and money you owe.' },
-        { page:'home', sel:'#page-home [data-goto="autopays"]', text:'<b>Auto Pay</b>: payments that repeat every month.' },
+        { page:'home', sel:'#page-home [data-goto="autopays"]', text:'<b>Auto Pay</b>: payments every month, or once on a date you pick.' },
         { page:'home', sel:'#page-home [data-goto="all-cards"]', text:'<b>All Cards</b>: tap a card to see its details.' },
         { page:'home', sel:'#page-home [data-goto="income"]', text:'<b>Income</b>: add money received, once or every month.' },
         { page:'income', sel:'#incForm', text:'Add your income here: amount, category and bank account. You can do it after the tour too.' },
@@ -6042,9 +6157,8 @@
       ];
       function tourBuild(){
         const el=document.createElement('div'); el.id='vlTour';
-        el.innerHTML='<div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-cover"></div><div class="vl-tour-ring"></div><div class="vl-tour-tip"><div class="vl-tour-text"></div><div class="flex items-center justify-between gap-3 mt-2.5"><span class="vl-tour-count"></span><div class="flex gap-2"><button type="button" class="vl-tour-cancel">Cancel</button><button type="button" class="vl-tour-next">Next</button></div></div></div>';
+        el.innerHTML='<div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-cover"></div><div class="vl-tour-ring"></div><div class="vl-tour-tip"><div class="vl-tour-text"></div><div class="flex items-center justify-between gap-3 mt-2.5"><span class="vl-tour-count"></span><div class="flex gap-2"><button type="button" class="vl-tour-next">Next</button></div></div></div>';
         document.body.appendChild(el); tour.el=el;
-        el.querySelector('.vl-tour-cancel').onclick=e=>{e.stopPropagation();tourEnd();};
         el.querySelector('.vl-tour-next').onclick=e=>{e.stopPropagation();tourShow(tour.i+1);};
       }
       function tourPlace(){
@@ -6092,12 +6206,11 @@
       function tourEnd(finished){
         tour.run++; tour.on=false; tour.el?.remove(); tour.el=null;
         txModal.classList.remove('open'); quickInp.value='';
-        if(finished){ gotoPage('home'); toast('Tour finished'); }
+        if(finished){ tourSeen(); gotoPage('home'); toast('Tour finished'); }
       }
       function tourSeen(){ state.auth={...state.auth,tourSeen:true}; saveAuth(); tourModal.classList.remove('open'); }
       function maybeOfferTour(){ if(hasAccount()&&!state.auth.tourSeen&&!tour.on)setTimeout(()=>{ if(authScreen.classList.contains('hidden'))tourModal.classList.add('open'); },350); }
-      tourGoBtn.onclick=()=>{tourSeen();tourStart();};
-      tourNoBtn.onclick=()=>tourSeen();
+      tourGoBtn.onclick=()=>{tourModal.classList.remove('open');tourStart();};
       window.addEventListener('resize',tourPlace);
       window.addEventListener('scroll',tourPlace,true);
 
@@ -6393,7 +6506,7 @@
           }
           return null;
         };
-        state.autopays.forEach(a=>{ if(!a.enabled||a.mode==='Income')return; const n=next(a.day,a.lastPaid); if(n!==null)out.push({n,title:a.title,amt:a.amount,go:'autopays',cat:a.category}); });
+        state.autopays.forEach(a=>{ if(!a.enabled||a.mode==='Income'||a.done)return; const n=a.once?Math.round((new Date(a.once+'T00:00:00')-new Date(todayISO()+'T00:00:00'))/864e5):next(a.day,a.lastPaid); if(a.once&&(n<0||n>7))return; if(n!==null)out.push({n,title:a.title,amt:a.amount,go:'autopays',cat:a.category}); });
         state.loans.forEach(l=>{ const left=Math.round(loanLeft(l)); if(!num(l.day)||!num(l.emi)||left<=0||l.loanType==='Debt from Person')return; const n=next(l.day,l.lastPaid); if(n!==null)out.push({n,title:l.name,amt:Math.min(num(l.emi),left),go:'loans',cat:'EMI'}); });
         state.cards.forEach(c=>{ if(!num(c.dueDay)||c.enabled===false||c.cardType==='debit')return; const b=cardBill(c), due=Math.round(b?b.billed:cardDue(c)); if(due<=0||(b&&b.dueDate<today))return; const n=b?Math.round((b.dueDate-today)/864e5):next(c.dueDay,''); if(n!==null&&n<=7)out.push({n,title:`${c.name} bill`,amt:due,go:'cards',cat:'Credit Card'}); });
         return out.sort((a,b)=>a.n-b.n);
@@ -6758,7 +6871,7 @@
       const TOOLS={
         subs:['Subscriptions',()=>{
           const saving=new Set(state.categories.filter(c=>c.type==='savings').map(c=>c.name));
-          const l=state.autopays.filter(a=>a.enabled&&a.mode!=='Income'&&a.mode!=='Savings'&&!saving.has(a.category)).sort((a,b)=>num(b.amount)-num(a.amount)), m=l.reduce((s,a)=>s+num(a.amount),0);
+          const l=state.autopays.filter(a=>a.enabled&&!a.once&&a.mode!=='Income'&&a.mode!=='Savings'&&!saving.has(a.category)).sort((a,b)=>num(b.amount)-num(a.amount)), m=l.reduce((s,a)=>s+num(a.amount),0);
           return l.length?`<div class="vl-card px-4 py-3 grid grid-cols-2 text-center"><div><div class="text-[10px] text-slate-400 font-semibold">Each month</div><div class="text-lg font-extrabold">${fmt(m)}</div></div><div><div class="text-[10px] text-slate-400 font-semibold">Each year</div><div class="text-lg font-extrabold">${fmt(m*12)}</div></div></div>`+l.map(a=>row(esc(a.title),`Day ${esc(a.day)} · ${fmt(a.amount*12)} a year`,fmt(a.amount))).join(''):none('Add an auto pay and it will show here.');
         }],
         cal:['Spending Calendar',()=>{
