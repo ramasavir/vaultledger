@@ -5902,6 +5902,18 @@
           if(k==='yes'&&installEvt){const ev=installEvt;installEvt=null;ev.prompt();await ev.userChoice;}};
         document.body.appendChild(m);
       };
+      /* The phone's status bar takes the colour of the screen behind it */
+      function syncStatusBar(){
+        let m=document.querySelector('meta[name="theme-color"]');
+        if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}
+        let c=getComputedStyle(document.body).backgroundColor;
+        if(!c||c==='transparent'||/, ?0\)$/.test(c))c=getComputedStyle(document.documentElement).getPropertyValue('--vl-bg').trim();
+        if(c&&m.content!==c)m.content=c;
+      }
+      const barLater=()=>{syncStatusBar();setTimeout(syncStatusBar,450);};   /* after colour transitions */
+      new MutationObserver(barLater).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-accent','data-theme']});
+      new MutationObserver(barLater).observe(document.body,{attributes:true,attributeFilter:['class','style']});
+      barLater();
       homeCalcBtn.onclick=()=>openCalcBtn.onclick();
       openCalcBtn.onclick=()=>{calcModal.classList.add('open');};
       document.querySelectorAll('.calc-tab').forEach(b=>b.onclick=()=>{const isN=b.dataset.ct==='normal';calcNormalPane.classList.toggle('hidden',!isN);calcRoiPane.classList.toggle('hidden',isN);document.querySelectorAll('.calc-tab').forEach(x=>x.className=x===b?'calc-tab py-2 rounded-xl text-xs font-bold bg-[var(--a)] text-white':'calc-tab py-2 rounded-xl text-xs font-semibold');if(!isN)calcRoi();});
