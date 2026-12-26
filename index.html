@@ -139,6 +139,17 @@
     .vl-modal.open { display: flex; }
     .vl-modal-box { width: 100%; max-width: 560px; max-height: 90dvh; overflow-y: auto; background: var(--vl-card); border-radius: 28px 28px 0 0; padding: 16px 20px 28px; border-top: 1px solid var(--vl-border); animation: vlSheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     .vl-homebar { position:sticky; top:0; z-index:40; background:var(--vl-bg); margin:0 -1rem; padding:.5rem 1rem; }
+    #authScreen { align-items:stretch; padding:1.25rem 1.5rem calc(1rem + env(safe-area-inset-bottom)); }
+    #authCard { min-height:100%; height:max-content; padding-top:4vh; }
+    #authCard .vl-auth-foot { margin-top:auto; }
+    #authCard input { background:#fff; border:1px solid #e2e8f0; }
+    html.dark #authCard input { background:#1e293b; border-color:#334155; }
+    #authCard #lockedBackupBtn, #authCard #freshStartBtn { background:#fff; border:1px solid #e2e8f0; }
+    html.dark #authCard #lockedBackupBtn, html.dark #authCard #freshStartBtn { background:#1e293b; border-color:#334155; }
+    .vl-or { display:flex; align-items:center; gap:.75rem; font-size:11px; font-weight:800; color:#94a3b8; }
+    .vl-or::before, .vl-or::after { content:''; flex:1; height:1px; background:#cbd5e1; }
+    html.dark .vl-or::before, html.dark .vl-or::after { background:#334155; }
+    .vl-g { font-weight:800; font-size:17px; color:#4285f4; }
     .vl-sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.45); margin: 0 auto 14px; }
     @keyframes vlSheetUp { from { transform: translateY(100%); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
 
@@ -654,12 +665,6 @@
 .mx-auto {
   margin-inline: auto;
 }
-.my-3 {
-  margin-block: calc(var(--spacing) * 3);
-}
-.my-auto {
-  margin-block: auto;
-}
 .-mt-1 {
   margin-top: calc(var(--spacing) * -1);
 }
@@ -1015,10 +1020,6 @@
   border-style: var(--tw-border-style);
   border-width: 4px;
 }
-.border-t {
-  border-top-style: var(--tw-border-style);
-  border-top-width: 1px;
-}
 .border-b {
   border-bottom-style: var(--tw-border-style);
   border-bottom-width: 1px;
@@ -1064,12 +1065,6 @@
 }
 .border-slate-200 {
   border-color: var(--color-slate-200);
-}
-.border-slate-200\/60 {
-  border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 60%, transparent);
-  @supports (color: color-mix(in lab, red, red)) {
-    border-color: color-mix(in oklab, var(--color-slate-200) 60%, transparent);
-  }
 }
 .border-slate-200\/70 {
   border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 70%, transparent);
@@ -1328,6 +1323,9 @@
 }
 .pt-2 {
   padding-top: calc(var(--spacing) * 2);
+}
+.pt-3 {
+  padding-top: calc(var(--spacing) * 3);
 }
 .pt-4 {
   padding-top: calc(var(--spacing) * 4);
@@ -2165,7 +2163,7 @@
 
   <!-- AUTH / LOGIN SCREEN -->
   <div id="authScreen" class="fixed inset-0 z-[90] flex items-center justify-center bg-[var(--vl-bg)] p-5 overflow-y-auto">
-    <div id="authCard" class="w-full max-w-sm vl-card p-6 space-y-4 my-auto">
+    <div id="authCard" class="w-full max-w-sm flex flex-col space-y-4">
       <div class="text-center space-y-1.5">
         <div class="w-16 h-16 mx-auto rounded-2xl vl-hero flex items-center justify-center text-3xl text-white shadow-lg" id="authProfileIcon">🦸</div>
         <div class="text-xs font-semibold text-slate-400 pt-1" id="authGreet">Welcome back,</div>
@@ -2181,10 +2179,10 @@
           <button type="button" id="showResetBtn" class="font-semibold text-slate-500">Forgot PIN?</button>
         </div>
       </form>
-      <button type="button" id="gLoginBtn" class="hidden w-full py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold cursor-pointer my-3" style="order:9">Continue with Google</button>
+      
       <form id="signupForm" class="hidden space-y-3">
         <input id="signupNameInp" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm" />
-        <div id="signupDoodles" class="grid grid-cols-6 gap-1.5"></div>
+        <div id="signupDoodles" class="hidden"></div>
         <input type="hidden" id="signupAvatarInp" value="🦸" />
         <div class="grid grid-cols-2 gap-2.5">
           <input id="signupPinInp" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6-Digit PIN" class="px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-center font-mono font-bold" />
@@ -2206,7 +2204,12 @@
         <button type="submit" class="w-full py-3 rounded-2xl vl-hero text-white text-sm font-bold">Reset PIN &amp; Unlock</button>
         <button type="button" id="backToLoginFromReset" class="w-full text-xs font-bold text-slate-500">Back to Login</button>
       </form>
-      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+      <div id="gSection" class="hidden space-y-4 pt-2">
+        <div class="vl-or"><span>OR</span></div>
+        <button type="button" id="gLoginBtn" class="w-full py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-2.5"><span class="vl-g" aria-hidden="true">G</span>Continue with Google</button>
+        <p class="text-[11px] text-slate-400 text-center">For accounts with Google Login turned on</p>
+      </div>
+      <div class="vl-auth-foot grid grid-cols-2 gap-2 pt-3">
         <button type="button" id="loginGuideBtn" class="py-2 rounded-xl vl-card text-xs font-bold">View Guide</button>
         <button type="button" id="loginSupportBtn" class="py-2 rounded-xl vl-card text-xs font-bold">Help &amp; Support</button>
       </div>
@@ -4686,9 +4689,9 @@
         _backupSkip=false; authScreen.classList.add('hidden'); syncProfileUI(); commit(); renderAll(); setTimeout(shrinkStored,600); (pinLength()<6?askLongerPin():(state.auth&&state.auth.recSeen?maybeOfferTour():(document.getElementById('recModal')||showRecovery(setRecovery(),maybeOfferTour))));
       }
       showSignupBtn.onclick=()=>{signupForm.reset();renderDoodles('signupDoodles','signupAvatarInp','🦸');loginForm.classList.add('hidden');signupForm.classList.remove('hidden');resetPinForm.classList.add('hidden');};
-      showResetBtn.onclick=()=>{resetPinForm.reset();loginForm.classList.add('hidden');signupForm.classList.add('hidden');resetPinForm.classList.remove('hidden');};
+      showResetBtn.onclick=()=>{authGreet.textContent='Forgot PIN';authHintLine.textContent='Enter your hint or recovery code to set a new PIN';resetPinForm.reset();loginForm.classList.add('hidden');signupForm.classList.add('hidden');resetPinForm.classList.remove('hidden');};
       backToLoginFromSignup.onclick=()=>{signupForm.classList.add('hidden');loginForm.classList.remove('hidden');};
-      backToLoginFromReset.onclick=()=>{resetPinForm.classList.add('hidden');loginForm.classList.remove('hidden');};
+      backToLoginFromReset.onclick=()=>{authGreet.textContent='Welcome back,';authHintLine.textContent='Enter your PIN to unlock VaultLedger';resetPinForm.classList.add('hidden');loginForm.classList.remove('hidden');};
       loginGuideBtn.onclick=()=>{infoTitle.textContent='User Guide';infoBody.innerHTML='<p>1. 100% local private vault.</p><p>2. Keep your PIN hint and recovery code safe and private.</p><p>3. Use bottom tab bar &amp; floating + button.</p>';infoModal.classList.add('open');};
       loginSupportBtn.onclick=()=>{infoTitle.textContent='Help & Support';infoBody.innerHTML='<p>For help, contact the person who shared VaultLedger with you. The User Guide explains each feature.</p>';infoModal.classList.add('open');};
 
@@ -6210,7 +6213,7 @@
         if(!hasData())return driveRestore();
         await driveBackup();
       }
-      function renderDrive(){ gdState.classList.toggle('on',!!localStorage.getItem(DRIVE_ON)); glState.textContent=localStorage.getItem(GLOGIN)?'On':'Turn on'; driveSaveBtn.classList.toggle('hidden',!!GCID); gLoginBtn.classList.toggle('hidden',!GCID); }
+      function renderDrive(){ gdState.classList.toggle('on',!!localStorage.getItem(DRIVE_ON)); glState.textContent=localStorage.getItem(GLOGIN)?'On':'Turn on'; driveSaveBtn.classList.toggle('hidden',!!GCID); gSection.classList.toggle('hidden',!GCID); }
       const needId=()=>{ if(!GCID)toast('Google Drive is not set up yet'); return !GCID; };
       gdConnectBtn.onclick=()=>{ if(needId())return;
         if(!localStorage.getItem(DRIVE_ON))return driveConnect().catch(driveFail);
