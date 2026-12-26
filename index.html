@@ -289,17 +289,6 @@
     .vl-star.s2 { animation-delay: .5s; }
     .vl-star.s3 { animation-delay: 1s; }
     @keyframes vlGlit { 0%,100% { opacity: 1; transform: scale(1) rotate(0); } 50% { opacity: .35; transform: scale(.65) rotate(25deg); } }
-    #vlTour { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
-    #vlTour.is-moving > * { visibility: hidden; }
-    .vl-tour-shade, .vl-tour-cover { position: absolute; pointer-events: auto; }
-    .vl-tour-shade { background: rgba(10,12,30,.55); }
-    .vl-tour-ring { position: absolute; border-radius: 18px; border: 2px solid var(--al); box-shadow: 0 0 0 4px rgba(124,92,255,.3); pointer-events: none; }
-    .vl-tour-tip { position: absolute; pointer-events: auto; background: var(--vl-card); border: 1px solid var(--vl-border); border-radius: 16px; padding: 12px 14px; box-shadow: 0 16px 36px -10px rgba(10,12,30,.5); }
-    .vl-tour-text { font-size: 13px; line-height: 1.45; }
-    .vl-tour-count { font-size: 10.5px; color: var(--vl-muted); font-weight: 700; }
-    .vl-tour-cancel, .vl-tour-next { border: 0; border-radius: 10px; padding: 6px 14px; font-size: 12px; font-weight: 800; cursor: pointer; }
-    .vl-tour-cancel { background: transparent; color: var(--vl-muted); }
-    .vl-tour-next { background: var(--a); color: #fff; }
   
     :root { --a:#5236e2; --a2:#7c5cff; --al:#a594ff; --ar:82 54 226; }
     html[data-accent="teal"] { --a:#0f766e; --a2:#14a396; --al:#5eead4; --ar:15 118 110; }
@@ -437,8 +426,6 @@
   --text-2xl--line-height: calc(2 / 1.5);
   --text-3xl: 1.875rem;
   --text-3xl--line-height: calc(2.25 / 1.875);
-  --text-4xl: 2.25rem;
-  --text-4xl--line-height: calc(2.5 / 2.25);
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
@@ -677,9 +664,6 @@
 .mt-1\.5 {
   margin-top: calc(var(--spacing) * 1.5);
 }
-.mt-2\.5 {
-  margin-top: calc(var(--spacing) * 2.5);
-}
 .mt-3 {
   margin-top: calc(var(--spacing) * 3);
 }
@@ -860,9 +844,6 @@
 }
 .cursor-pointer {
   cursor: pointer;
-}
-.resize {
-  resize: both;
 }
 .list-disc {
   list-style-type: disc;
@@ -1367,10 +1348,6 @@
 .text-3xl {
   font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));
-}
-.text-4xl {
-  font-size: var(--text-4xl);
-  line-height: var(--tw-leading, var(--text-4xl--line-height));
 }
 .text-base {
   font-size: var(--text-base);
@@ -2157,7 +2134,6 @@
   </div>
 
   <div id="backupModal" class="vl-modal" style="z-index:130;align-items:center;padding:20px;"><div class="vl-card w-full max-w-xs p-5 space-y-3 text-center"><div class="text-3xl">🗂️</div><h3 class="text-base font-extrabold">Daily Backup</h3><p class="text-xs text-slate-500 dark:text-slate-400" id="backupMsg"></p><div class="flex gap-2"><button type="button" id="backupLaterBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold border-0 cursor-pointer">Not now</button><button type="button" id="backupAllowBtn" class="flex-1 py-2.5 rounded-xl vl-hero text-white text-xs font-bold border-0 cursor-pointer">Allow</button></div></div></div>
-  <div id="tourModal" class="vl-modal" style="z-index:128;align-items:center;padding:20px;"><div class="vl-card w-full max-w-xs p-6 space-y-3 text-center"><div class="text-4xl">🧭</div><h3 class="text-base font-extrabold">Let's take a quick tour</h3><p class="text-xs text-slate-500 dark:text-slate-400">A short walk through the app before you start.</p><div class="flex gap-2"><button type="button" id="tourNoBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold border-0 cursor-pointer">Cancel</button><button type="button" id="tourGoBtn" class="flex-1 py-2.5 rounded-xl vl-hero text-white text-xs font-bold border-0 cursor-pointer">Start tour</button></div></div></div>
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] px-4 py-2.5 rounded-full text-xs font-bold bg-[#14192d] text-white dark:bg-[var(--a)] shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
   <div id="actionPopover" class="vl-action-pop"></div>
 
@@ -4417,7 +4393,7 @@
         state.transactions=[];state.cards=[];state.banks=[];state.people=[];state.splits=[];state.loans=[];state.autopays=[];state.snapshots=[];
       }
       function lockVault(){
-        try{ if(tour.on)tourEnd(); }catch{} rememberKey(null); dropToken(); forgetState(); document.getElementById('recModal')?.remove(); document.getElementById('secModal')?.remove(); notifPanel.classList.add('hidden'); notifPanel.innerHTML='';
+        rememberKey(null); dropToken(); forgetState(); document.getElementById('recModal')?.remove(); document.getElementById('secModal')?.remove(); notifPanel.classList.add('hidden'); notifPanel.innerHTML='';
         state.navHistory=['home']; showPageDOM('home'); renderAll(); showAuth('login');
       }
       /* Another tab (or an older copy of the app) changed storage: never write stale data back over it */
@@ -4549,7 +4525,6 @@
       /* Mobile back navigation inside app (prevents closing app) */
       history.replaceState({ vlPage: 'home' }, '');
       window.addEventListener('popstate', () => {
-        if(tour.on||tourModal.classList.contains('open')){ history.pushState({ vlPage: state.page }, ''); return; }
         if (state.navHistory.length > 1) {
           state.navHistory.pop();
           const prev = state.navHistory[state.navHistory.length - 1] || 'home';
@@ -4637,7 +4612,7 @@
 
       function askDelete(title, msg, onYes, label='Delete') { confirmDeleteBtn.textContent=label; deleteModalTitle.textContent=title; deleteModalMsg.textContent=msg; state.pendingDeleteAction=onYes; deleteModal.classList.add('open'); }
       confirmDeleteBtn.onclick = () => { const act=state.pendingDeleteAction; state.pendingDeleteAction=null; deleteModal.classList.remove('open'); if(act)withUndo(act); };
-      document.querySelectorAll('.vl-modal').forEach(m=>m.addEventListener('click',(e)=>{if(e.target===m&&m.id!=='tourModal'){m.classList.remove('open');if(m.id==='txModal'){txEditId.value='';txEditGlow.classList.add('hidden');}}}));
+      document.querySelectorAll('.vl-modal').forEach(m=>m.addEventListener('click',(e)=>{if(e.target===m){m.classList.remove('open');if(m.id==='txModal'){txEditId.value='';txEditGlow.classList.add('hidden');}}}));
 
       function saveSnapshot() {
         try {
@@ -4693,7 +4668,7 @@
         if(on)authHintLine.textContent='Tap Continue with Google to open';
       }
       function enterApp(){
-        _backupSkip=false; authScreen.classList.add('hidden'); syncProfileUI(); commit(); renderAll(); setTimeout(shrinkStored,600); (pinLength()<6?askLongerPin():(state.auth&&state.auth.recSeen?maybeOfferTour():(document.getElementById('recModal')||showRecovery(setRecovery(),maybeOfferTour))));
+        _backupSkip=false; authScreen.classList.add('hidden'); syncProfileUI(); commit(); renderAll(); setTimeout(shrinkStored,600); (pinLength()<6?askLongerPin():(state.auth&&state.auth.recSeen?afterLogin():(document.getElementById('recModal')||showRecovery(setRecovery(),afterLogin))));
       }
       showSignupBtn.onclick=()=>{signupForm.reset();showAuth('signup');};
       showResetBtn.onclick=()=>{authGreet.textContent='Forgot PIN';authHintLine.textContent='Enter your hint or recovery code to set a new PIN';resetPinForm.reset();loginForm.classList.add('hidden');signupForm.classList.add('hidden');resetPinForm.classList.remove('hidden');};
@@ -6125,7 +6100,7 @@
       let _folderAsked=false;
       async function askFolder(){
         await dirReady;
-        if(_folderAsked||localStorage.getItem('vl_drive_on')||!canPickFolder()||state.dirHandle||tour.on||!authScreen.classList.contains('hidden')||state.page!=='home'||document.querySelector('.vl-modal.open'))return;
+        if(_folderAsked||localStorage.getItem('vl_drive_on')||!canPickFolder()||state.dirHandle||!authScreen.classList.contains('hidden')||state.page!=='home'||document.querySelector('.vl-modal.open'))return;
         _folderAsked=true;
         vlAsk('Choose a backup folder','Daily backup is off until a folder is chosen. Only the newest 3 backups are kept.','Choose folder',
           async()=>{ const first=!localStorage.getItem(K.BACKUP_LABEL); if(await pickFolder()==='ok')await afterFolder(first); else toast('No folder chosen'); },
@@ -6154,21 +6129,29 @@
         if(!r.ok){ if(r.status===401)dropToken(); throw new Error('Google Drive did not respond ('+r.status+')'); }
         return r;
       }
-      const gList=async q=>(await (await gApi('drive/v3/files?pageSize=100&fields=files(id,name)&orderBy=createdTime&q='+encodeURIComponent(q))).json()).files||[];
+      const gList=async q=>(await (await gApi('drive/v3/files?pageSize=100&fields=files(id,name,modifiedTime)&orderBy=createdTime&q='+encodeURIComponent(q))).json()).files||[];
       async function driveFolder(){
         const mime='application/vnd.google-apps.folder', f=(await gList(`name='${DRIVE_DIR}' and mimeType='${mime}' and trashed=false`))[0];
         if(f)return f.id;
         return (await (await gApi('drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:DRIVE_DIR,mimeType:mime})})).json()).id;
       }
-      const driveFiles=async dir=>(await gList(`'${dir}' in parents and trashed=false`)).filter(f=>BK_RE.test(f.name)).sort((a,b)=>b.name.localeCompare(a.name));
-      async function driveBackup(quiet,silent){
-        await gToken(quiet); if(!hasData())return;
+      const driveFiles=async dir=>(await gList(`'${dir}' in parents and trashed=false`)).filter(f=>BK_RE.test(f.name)).sort((a,b)=>b.name.localeCompare(a.name)||String(b.modifiedTime||'').localeCompare(String(a.modifiedTime||'')));
+      let _driveQ=Promise.resolve();
+      /* saves run one after another: two at once would each create today's file */
+      function driveBackup(quiet,silent){
+        const ready=gToken(quiet); ready.catch(()=>{});   /* asked for now, while the tap still allows a Google window */
+        const run=_driveQ.then(async()=>{ await ready; await drivePush(silent); });
+        _driveQ=run.catch(()=>{}); return run;
+      }
+      async function drivePush(silent){
+        if(!hasData())return;
         const dir=await driveFolder(), name=`VaultLedger_Backup_${todayISO()}.json`, json=backupText();
         const same=(await driveFiles(dir)).find(f=>f.name===name);
         if(same) await gApi(`upload/drive/v3/files/${same.id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:json});
         else{ const b='vl'+Date.now(), body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name,parents:[dir]})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${json}\r\n--${b}--`;
           await gApi('upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body}); }
-        for(const f of (await driveFiles(dir)).slice(3)) await gApi('drive/v3/files/'+f.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'});
+        const seen=new Set(), extra=(await driveFiles(dir)).filter(f=>seen.has(f.name)||!seen.add(f.name)||seen.size>3);
+        for(const f of extra) await gApi('drive/v3/files/'+f.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'});
         if(localStorage.getItem(GLOGIN))await keyWrite();
         localStorage.setItem(DRIVE_DONE,todayISO()); if(!silent)toast('Backup saved to Google Drive');
       }
@@ -6288,20 +6271,19 @@
       document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&_sig.folder!==null){ clearTimeout(_saveT); resave(); } });
       function maybeAskBackup(){
         if(document.querySelector('#pinUpModal.open'))return;
-        if(tour.on||!authScreen.classList.contains('hidden')||document.querySelector('#askModal,#importPinModal.open,#recModal'))return;
+        if(!authScreen.classList.contains('hidden')||document.querySelector('#askModal,#importPinModal.open,#recModal'))return;
         if(!hasData())return;
         const folderDue=!_backupSkip&&localStorage.getItem(K.BACKUP_ON)==='true'&&localStorage.getItem(K.BACKUP_DONE)!==todayISO()&&localStorage.getItem(BK_HOLD)!==todayISO();
         if(!folderDue){
-          if(GCID&&!_driveSkip&&localStorage.getItem(DRIVE_ON)&&localStorage.getItem(DRIVE_DONE)!==todayISO()&&state.auth?.tourSeen&&!document.querySelector('.vl-modal.open'))
+          if(GCID&&!_driveSkip&&localStorage.getItem(DRIVE_ON)&&localStorage.getItem(DRIVE_DONE)!==todayISO()&&!document.querySelector('.vl-modal.open'))
             { if(!navigator.onLine||!window.google?.accounts?.oauth2){ loadGis(); return; } _driveSkip=true; driveBackup(true).catch(driveFail); }
           return;
         }
-        if(localStorage.getItem(K.BACKUP_DONE)===todayISO()||document.querySelector('#backupModal.open,#tourModal.open'))return;
-        if(state.auth&&!state.auth.tourSeen)return;
+        if(localStorage.getItem(K.BACKUP_DONE)===todayISO()||document.querySelector('#backupModal.open'))return;
         if(canPickFolder()&&state.dirHandle)return void autoFolder();
         askBackup('daily');
       }
-      document.addEventListener('click',e=>{ if(!e.target.closest('#backupModal,#dailyBackupToggleRow,#selectBackupFolderBtn,#logoutRowBtn,#logoutModal,#vlTour,#tourModal,#askModal,#gdConnectBtn,#gdRestoreBtn,#glBtn'))maybeAskBackup(); },true);
+      document.addEventListener('click',e=>{ if(!e.target.closest('#backupModal,#dailyBackupToggleRow,#selectBackupFolderBtn,#logoutRowBtn,#logoutModal,#askModal,#gdConnectBtn,#gdRestoreBtn,#glBtn'))maybeAskBackup(); },true);
       backupLaterBtn.onclick=()=>{_backupSkip=true;backupModal.classList.remove('open');};
       backupAllowBtn.onclick=async()=>{
         if(backupAllowBtn.textContent==='OK'){backupModal.classList.remove('open');return;}
@@ -6329,88 +6311,7 @@
         if(localStorage.getItem(K.BACKUP_ON)==='true'&&hasData())await writeBackup();
         renderAll(); toast(`Folder selected: ${localStorage.getItem(K.BACKUP_LABEL)}`); offerHint();
       };
-      /* ===== Guided tour: shown once per account ===== */
-      const tour = { on:false, i:0, run:0, el:null };
-      const tourWait = ms => new Promise(r=>setTimeout(r,ms));
-      const TOUR = [
-        { page:'profile', sel:'#selectBackupFolderBtn', tap:true, text:'Choose your backup folder here. You can pick it now or later, the tour carries on either way.' },
-        { page:'profile', sel:'#exportJsonBtn', text:'<b>Export Backup</b>: saves all your data to one file locked with your PIN hint and recovery code. Use Import to bring it back.' },
-        { page:'profile', sel:'#secManage', text:'<b>Manage</b>: set up cards, categories, bank accounts, people and auto pays.' },
-        { page:'profile', sel:'#secTools', text:'<b>Tools</b>: statements, analytics, calculator, user guide and support.' },
-        { page:'profile', sel:'#secBackup', text:'<b>Backup &amp; Restore</b>: daily backup, snapshots, export and import your data.' },
-        { page:'home', sel:'#fabBtn', demo:true, text:'The <b>+</b> button adds entries. Watch what is inside.' },
-        { page:'home', sel:'#page-home [data-goto="savings"]', text:'<b>Savings</b>: your FD, RD, funds, gold and more.' },
-        { page:'home', sel:'#page-home [data-goto="loans"]', text:'<b>Loans</b>: track loans, EMIs and money you owe.' },
-        { page:'home', sel:'#page-home [data-goto="autopays"]', text:'<b>Auto Pay</b>: payments every month, or once on a date you pick.' },
-        { page:'home', sel:'#page-home [data-goto="all-cards"]', text:'<b>All Cards</b>: tap a card to see its details.' },
-        { page:'home', sel:'#page-home [data-goto="income"]', text:'<b>Income</b>: add money received, once or every month.' },
-        { page:'income', sel:'#incForm', text:'Add your income here: amount, category and bank account. You can do it after the tour too.' },
-        { page:'home', sel:'.vl-nav-btn[data-nav="transactions"]', text:'<b>Transactions</b>: every bank debit and credit.' },
-        { page:'home', sel:'.vl-nav-btn[data-nav="splits"]', text:'<b>Splits</b>: share bills and track who owes you.' },
-        { page:'home', sel:'.vl-nav-btn[data-nav="cards"]', text:'<b>Credit Cards</b>: card spending, limits and bill payments.' },
-        { page:'home', sel:'#vmBtn', text:'<b>VaultMind</b>: a summary of your money, and answers to your questions.' }
-      ];
-      function tourBuild(){
-        const el=document.createElement('div'); el.id='vlTour';
-        el.innerHTML='<div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-cover"></div><div class="vl-tour-ring"></div><div class="vl-tour-tip"><div class="vl-tour-text"></div><div class="flex items-center justify-between gap-3 mt-2.5"><span class="vl-tour-count"></span><div class="flex gap-2"><button type="button" class="vl-tour-cancel" style="background:transparent;border:0;font-size:12px;font-weight:700;opacity:.65;cursor:pointer;color:inherit">Cancel</button><button type="button" class="vl-tour-next">Next</button></div></div></div>';
-        document.body.appendChild(el); tour.el=el;
-        el.querySelector('.vl-tour-cancel').onclick=e=>{e.stopPropagation();tourCancel();};
-        el.querySelector('.vl-tour-next').onclick=e=>{e.stopPropagation();tourShow(tour.i+1);};
-      }
-      function tourPlace(){
-        if(!tour.on||!tour.el)return;
-        const target=document.querySelector(tour.sel||TOUR[tour.i].sel); if(!target)return;
-        const r=target.getBoundingClientRect(), W=window.innerWidth, H=window.innerHeight, pad=6;
-        const x=Math.max(2,r.left-pad), y=Math.max(2,r.top-pad), w=Math.min(W-x-2,r.width+pad*2), h=Math.min(H-y-2,r.height+pad*2);
-        const box=(node,l,t,wd,ht)=>Object.assign(node.style,{left:l+'px',top:t+'px',width:Math.max(0,wd)+'px',height:Math.max(0,ht)+'px'});
-        const s=tour.el.querySelectorAll('.vl-tour-shade');
-        box(s[0],0,0,W,y); box(s[1],0,y+h,W,H-y-h); box(s[2],0,y,x,h); box(s[3],x+w,y,W-x-w,h);
-        box(tour.el.querySelector('.vl-tour-ring'),x,y,w,h);
-        const cover=tour.el.querySelector('.vl-tour-cover'); box(cover,x,y,w,h); cover.style.display=TOUR[tour.i].tap?'none':'block';
-        const tip=tour.el.querySelector('.vl-tour-tip'), tw=Math.min(300,W-24), th=tip.offsetHeight||130;
-        tip.style.width=tw+'px';
-        tip.style.left=Math.min(W-tw-12,Math.max(12,x+w/2-tw/2))+'px';
-        tip.style.top=(H-(y+h)>th+20 ? y+h+12 : (y>th+20 ? y-th-12 : H-th-12))+'px';
-      }
-      async function tourShow(i){
-        const run=++tour.run;
-        txModal.classList.remove('open');
-        if(i>=TOUR.length){ tourEnd(true); return; }
-        tour.i=i; tour.sel=null;
-        const step=TOUR[i];
-        if(state.page!==step.page){ tour.el.classList.add('is-moving'); gotoPage(step.page); await tourWait(450); if(run!==tour.run)return; }
-        const target=document.querySelector(step.sel); if(!target){ tourShow(i+1); return; }
-        if(!target.closest('nav')&&target.id!=='fabBtn') target.scrollIntoView({block:target.offsetHeight>window.innerHeight*0.4?'start':'center',behavior:'instant'});
-        tour.el.querySelector('.vl-tour-text').innerHTML=step.text;
-        tour.el.querySelector('.vl-tour-count').textContent=`${i+1} of ${TOUR.length}`;
-        tour.el.querySelector('.vl-tour-next').textContent=i===TOUR.length-1?'Finish':'Next';
-        tour.el.classList.remove('is-moving');
-        tourPlace();
-        if(!step.demo)return;
-        await tourWait(1800); if(run!==tour.run)return;
-        openTxModal(null);
-        const names={expense:'<b>Expense</b>: money spent from a bank or card.',savings:'<b>Savings</b>: money you set aside.',quick:'<b>Quick Add</b>: type several entries at once.'};
-        for(const tab of ['expense','savings','quick']){
-          setTxTab(tab); tour.sel='#txTabs'; tour.el.querySelector('.vl-tour-text').innerHTML=names[tab];
-          await tourWait(350); if(run!==tour.run)return; tourPlace();
-          await tourWait(1900); if(run!==tour.run)return;
-        }
-        txModal.classList.remove('open'); quickInp.value='';
-        tourShow(i+1);
-      }
-      function tourStart(){ tour.on=true; tourBuild(); tourShow(0); }
-      function tourEnd(finished){
-        tour.run++; tour.on=false; tour.el?.remove(); tour.el=null;
-        txModal.classList.remove('open'); quickInp.value='';
-        if(finished){ tourSeen(); gotoPage('home'); toast('Tour finished'); setTimeout(askFolder,600); }
-      }
-      function tourCancel(){ if(tour.on)tourEnd(); tourSeen(); gotoPage('home'); setTimeout(askFolder,600); }
-      tourNoBtn.onclick=tourCancel;
-      function tourSeen(){ state.auth={...state.auth,tourSeen:true}; saveAuth(); tourModal.classList.remove('open'); }
-      function maybeOfferTour(){ if(!hasAccount()||tour.on)return; if(state.auth.tourSeen)return void setTimeout(askFolder,600); setTimeout(()=>{ if(authScreen.classList.contains('hidden'))tourModal.classList.add('open'); },350); }
-      tourGoBtn.onclick=()=>{tourModal.classList.remove('open');tourStart();};
-      window.addEventListener('resize',tourPlace);
-      window.addEventListener('scroll',tourPlace,true);
+      function afterLogin(){ if(hasAccount())setTimeout(askFolder,600); }
 
       openSnapshotsBtn.onclick=()=>{infoTitle.textContent='7-Day Snapshots';infoBody.innerHTML=state.snapshots.map(s=>`<div class="vl-card p-3 flex justify-between items-center"><span>${s.date} (${s.txCount} tx)</span><button type="button" data-restore-snap="${s.date}" class="px-2.5 py-1 rounded-lg bg-[var(--a)] text-white text-[10px] font-bold">Restore</button></div>`).join('')||'<p>No snapshots yet.</p>';infoModal.classList.add('open');infoBody.querySelectorAll('[data-restore-snap]').forEach(btn=>btn.onclick=()=>{const sn=state.snapshots.find(x=>x.date===btn.dataset.restoreSnap);if(sn?.data){restoreData(JSON.parse(JSON.stringify(sn.data)));infoModal.classList.remove('open');renderAll();toast('Restored');}});};
       exportJsonBtn.onclick=()=>{const blob=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`VaultLedger_${todayISO()}.json`;a.click();toast('Backup exported');};
@@ -6851,7 +6752,7 @@
       pinUpForm.onsubmit=e=>{
         e.preventDefault();
         if(!/^\d{6}$/.test(upPin1.value)||upPin1.value!==upPin2.value)return toast('Enter matching 6-digit PIN');
-        setPin(upPin1.value); pinUpModal.classList.remove('open'); toast('6-digit PIN saved'); maybeOfferTour();
+        setPin(upPin1.value); pinUpModal.classList.remove('open'); toast('6-digit PIN saved'); afterLogin();
       };
 
       /* ----- forgot both PIN and hint ----- */
@@ -7111,7 +7012,7 @@
         if(DK&&_hasValidSession) reloadState();
       }
       applyTheme(); syncProfileUI(); renderAll();
-      if(hasAccount()&&_hasValidSession&&DK){ authScreen.classList.add('hidden'); commit(); renderAll(); if(pinLength()<6)askLongerPin(); else maybeOfferTour(); }
+      if(hasAccount()&&_hasValidSession&&DK){ authScreen.classList.add('hidden'); commit(); renderAll(); if(pinLength()<6)askLongerPin(); else afterLogin(); }
       else { if(vaultOn()){ rememberKey(null); forgetState(); renderAll(); } showAuth('login'); }
       setTimeout(()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); }, 5000);
       window.addEventListener('error',()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); });
