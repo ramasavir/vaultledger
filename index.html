@@ -226,6 +226,9 @@
       background: linear-gradient(135deg, var(--a) 0%, var(--a2) 55%, var(--a2) 100%);
       color: #fff; transition: opacity 0.35s ease, visibility 0.35s ease;
     }
+    /* opened as an installed app: the phone already shows the icon, so only a plain cover until the app is ready */
+    #splashScreen.is-plain { background: #f3f2fb; transition: opacity 0.15s ease, visibility 0.15s ease; }
+    #splashScreen.is-plain > * { display: none; }
     #splashScreen.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
     @keyframes vlFabGlow {
       0%,100% { box-shadow: 0 12px 26px -6px rgb(var(--ar) / 0.65), 0 0 0 0 rgba(124,92,255,0.5); }
@@ -2070,6 +2073,7 @@
     <div class="vl-splash-logo"><svg class="vl-splash-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500l8 3.500v5.500c0 5-3.400 8.500-8 10-4.600-1.500-8-5-8-10V6z"/><path d="M9 8h6M9 10.700h6M9 8c3.800 0 3.800 5.400 0 5.400l4.500 3.600"/></svg></div>
     <div class="vl-splash-name">VaultLedger</div>
   </div>
+  <script>if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.getElementById('splashScreen').classList.add('is-plain');</script>
 
   <div id="limitModal" class="vl-modal" style="z-index:112;">
     <div class="vl-modal-box space-y-3.5">
@@ -5997,7 +6001,7 @@
         let m=document.querySelector('meta[name="theme-color"]');
         if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}
         const sp=document.getElementById('splashScreen');
-        let c=sp&&!sp.classList.contains('is-done')?getComputedStyle(document.documentElement).getPropertyValue('--a').trim():getComputedStyle(document.body).backgroundColor;
+        let c=sp&&!sp.classList.contains('is-done')&&!sp.classList.contains('is-plain')?getComputedStyle(document.documentElement).getPropertyValue('--a').trim():getComputedStyle(document.body).backgroundColor;
         if(!c||c==='transparent'||/, ?0\)$/.test(c))c=getComputedStyle(document.documentElement).getPropertyValue('--vl-bg').trim();
         if(c&&m.content!==c)m.content=c;
       }
@@ -6485,7 +6489,7 @@
 
 
       // Dismiss splash screen smoothly after initial render
-      setTimeout(()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); }, 5000);
+      setTimeout(()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); }, document.querySelector('#splashScreen.is-plain')?0:2000);
 
       // Lock background body scroll whenever any modal is open
       const _syncBodyScrollLock = () => {
@@ -7014,7 +7018,7 @@
       applyTheme(); syncProfileUI(); renderAll();
       if(hasAccount()&&_hasValidSession&&DK){ authScreen.classList.add('hidden'); commit(); renderAll(); if(pinLength()<6)askLongerPin(); else afterLogin(); }
       else { if(vaultOn()){ rememberKey(null); forgetState(); renderAll(); } showAuth('login'); }
-      setTimeout(()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); }, 5000);
+      setTimeout(()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); }, document.querySelector('#splashScreen.is-plain')?0:2000);
       window.addEventListener('error',()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); });
     })();
   </script>
