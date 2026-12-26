@@ -138,6 +138,7 @@
     .vl-modal { position: fixed; inset: 0; z-index: 70; background: rgba(11, 14, 26, 0.58); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; }
     .vl-modal.open { display: flex; }
     .vl-modal-box { width: 100%; max-width: 560px; max-height: 90dvh; overflow-y: auto; background: var(--vl-card); border-radius: 28px 28px 0 0; padding: 16px 20px 28px; border-top: 1px solid var(--vl-border); animation: vlSheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .vl-homebar { position:sticky; top:0; z-index:40; background:var(--vl-bg); margin:0 -1rem; padding:.5rem 1rem; }
     .vl-sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.45); margin: 0 auto 14px; }
     @keyframes vlSheetUp { from { transform: translateY(100%); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
 
@@ -652,6 +653,9 @@
 }
 .mx-auto {
   margin-inline: auto;
+}
+.my-3 {
+  margin-block: calc(var(--spacing) * 3);
 }
 .my-auto {
   margin-block: auto;
@@ -1328,9 +1332,6 @@
 .pt-4 {
   padding-top: calc(var(--spacing) * 4);
 }
-.pb-1 {
-  padding-bottom: var(--spacing);
-}
 .pb-4 {
   padding-bottom: calc(var(--spacing) * 4);
 }
@@ -1679,6 +1680,9 @@
   .md\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+.dark\:border-slate-700:where(.dark, .dark *) {
+  border-color: var(--color-slate-700);
 }
 .dark\:border-slate-800:where(.dark, .dark *) {
   border-color: var(--color-slate-800);
@@ -2113,7 +2117,7 @@
 
   <div id="importPinModal" class="vl-modal" style="z-index:116;"><div class="vl-modal-box space-y-3"><div class="vl-sheet-handle"></div><div class="flex items-center justify-between"><h3 class="text-base font-extrabold">Unlock backup</h3><button type="button" data-close="importPinModal" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold border-0">&times;</button></div><p class="text-xs text-slate-400">This backup is locked. Enter the PIN hint or recovery code you had when it was saved.</p><form id="importPinForm" class="space-y-2.5"><input id="importPinInp" type="password" required placeholder="PIN hint or recovery code" class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-mono" /><div id="importPinErr" class="hidden text-xs font-bold text-rose-500">That does not open this file.</div><button type="submit" class="w-full py-3 rounded-2xl vl-hero text-white text-sm font-bold border-0">Unlock and import</button></form></div></div>
 
-  <div id="logoutModal" class="vl-modal" style="z-index:105;"><div class="vl-modal-box space-y-3"><div class="vl-sheet-handle"></div><div class="flex items-center justify-between"><h3 class="text-base font-extrabold" >Log out</h3><button type="button" data-close="logoutModal" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold border-0">&times;</button></div><p class="text-xs text-slate-400">Back up before you log out?</p><div class="flex justify-center gap-2 pb-1"><button type="button" id="logoutFolderBtn" class="vl-lo vl-lo-green">To folder</button><button type="button" id="logoutDownloadBtn" class="vl-lo vl-lo-blue">Download</button><button type="button" id="logoutPlainBtn" class="vl-lo vl-lo-red">No backup</button></div></div></div>
+  <div id="logoutModal" class="vl-modal" style="z-index:105;align-items:center;padding:20px;"><div class="vl-card w-full max-w-xs p-6 space-y-4 text-center"><h3 class="text-base font-extrabold">Log out?</h3><div class="flex gap-2"><button type="button" data-close="logoutModal" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold border-0 cursor-pointer">Cancel</button><button type="button" id="logoutPlainBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold border-0 cursor-pointer">Logout</button></div></div></div>
 
   <div id="undoBar" class="hidden"><span>Deleted</span><button type="button" id="undoBtn">Undo</button></div>
   <div id="notifPanel" class="hidden" role="dialog" aria-label="Notifications"></div>
@@ -2155,7 +2159,7 @@
   </div>
 
   <div id="backupModal" class="vl-modal" style="z-index:130;align-items:center;padding:20px;"><div class="vl-card w-full max-w-xs p-5 space-y-3 text-center"><div class="text-3xl">🗂️</div><h3 class="text-base font-extrabold">Daily Backup</h3><p class="text-xs text-slate-500 dark:text-slate-400" id="backupMsg"></p><div class="flex gap-2"><button type="button" id="backupLaterBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold border-0 cursor-pointer">Not now</button><button type="button" id="backupAllowBtn" class="flex-1 py-2.5 rounded-xl vl-hero text-white text-xs font-bold border-0 cursor-pointer">Allow</button></div></div></div>
-  <div id="tourModal" class="vl-modal" style="z-index:128;align-items:center;padding:20px;"><div class="vl-card w-full max-w-xs p-6 space-y-3 text-center"><div class="text-4xl">🧭</div><h3 class="text-base font-extrabold">Let's take a quick tour</h3><p class="text-xs text-slate-500 dark:text-slate-400">A short walk through the app before you start.</p><div class="flex gap-2"><button type="button" id="tourGoBtn" class="flex-1 py-2.5 rounded-xl vl-hero text-white text-xs font-bold border-0 cursor-pointer">Start tour</button></div></div></div>
+  <div id="tourModal" class="vl-modal" style="z-index:128;align-items:center;padding:20px;"><div class="vl-card w-full max-w-xs p-6 space-y-3 text-center"><div class="text-4xl">🧭</div><h3 class="text-base font-extrabold">Let's take a quick tour</h3><p class="text-xs text-slate-500 dark:text-slate-400">A short walk through the app before you start.</p><div class="flex gap-2"><button type="button" id="tourNoBtn" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold border-0 cursor-pointer">Cancel</button><button type="button" id="tourGoBtn" class="flex-1 py-2.5 rounded-xl vl-hero text-white text-xs font-bold border-0 cursor-pointer">Start tour</button></div></div></div>
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] px-4 py-2.5 rounded-full text-xs font-bold bg-[#14192d] text-white dark:bg-[var(--a)] shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
   <div id="actionPopover" class="vl-action-pop"></div>
 
@@ -2177,6 +2181,7 @@
           <button type="button" id="showResetBtn" class="font-semibold text-slate-500">Forgot PIN?</button>
         </div>
       </form>
+      <button type="button" id="gLoginBtn" class="hidden w-full py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold cursor-pointer my-3" style="order:9">Continue with Google</button>
       <form id="signupForm" class="hidden space-y-3">
         <input id="signupNameInp" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm" />
         <div id="signupDoodles" class="grid grid-cols-6 gap-1.5"></div>
@@ -2227,7 +2232,7 @@
 
       <!-- HOME -->
       <section id="page-home" class="vl-page active space-y-5">
-        <div class="flex items-center justify-between gap-2">
+        <div class="vl-homebar flex items-center justify-between gap-2">
           <button type="button" data-goto="profile" aria-label="Profile" class="w-11 h-11 rounded-full bg-[var(--a)]/12 border border-[var(--a)]/25 flex items-center justify-center text-2xl shrink-0 cursor-pointer overflow-hidden p-0" id="homeAvatar">🦸</button>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" data-tool="cal" id="homeCalBtn" aria-label="Spending calendar" title="Spending calendar" class="vl-bell"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 5h14v16H5zM8 3v4M16 3v4M5 10h14"/></svg></button>
@@ -2241,11 +2246,11 @@
         <div id="homeBankCarousel" class="vl-track no-scrollbar"></div>
 
         <div class="grid grid-cols-5 gap-1 text-center items-start">
-          <button type="button" data-goto="savings" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-teal-600 dark:text-teal-400 border border-teal-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcSav">Savings</span><span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums leading-tight whitespace-nowrap -mt-1" id="haSav">₹0</span></button>
-          <button type="button" data-goto="loans" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-rose-500 border border-rose-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v10M9.5 9.5a2.5 2.5 0 015 0c0 2-5 2-5 4a2.5 2.5 0 005 0"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcLoan">Loans</span><span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums leading-tight whitespace-nowrap -mt-1" id="haLoan">₹0</span></button>
-          <button type="button" data-goto="autopays" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-purple-500 border border-purple-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 18.4A9 9 0 0018.4 18.4M18.4 5.6A9 9 0 005.6 5.6"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcAp">Auto Pay</span><span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums leading-tight whitespace-nowrap -mt-1" id="haAp">₹0</span></button>
+          <button type="button" data-goto="savings" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-teal-600 dark:text-teal-400 border border-teal-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcSav">Savings</span></button>
+          <button type="button" data-goto="loans" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-rose-500 border border-rose-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v10M9.5 9.5a2.5 2.5 0 015 0c0 2-5 2-5 4a2.5 2.5 0 005 0"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcLoan">Loans</span></button>
+          <button type="button" data-goto="autopays" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-purple-500 border border-purple-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 18.4A9 9 0 0018.4 18.4M18.4 5.6A9 9 0 005.6 5.6"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcAp">Auto Pay</span></button>
           <button type="button" data-goto="all-cards" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-[var(--a)] dark:text-[var(--al)] border border-[var(--a)]/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path stroke-linecap="round" d="M3 10h18M7 15h4"/></svg></span><span class="text-[10.5px] font-bold">All Cards</span></button>
-          <button type="button" data-goto="income" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-emerald-600 border border-emerald-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcInc">Income</span><span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums leading-tight whitespace-nowrap -mt-1" id="haInc">₹0</span></button>
+          <button type="button" data-goto="income" class="flex flex-col items-center gap-1.5 bg-transparent border-0 cursor-pointer transition-transform active:scale-95"><span class="w-12 h-12 rounded-2xl vl-card shadow-lg flex items-center justify-center text-emerald-600 border border-emerald-500/20"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><span class="text-[10.5px] font-bold leading-tight whitespace-nowrap" id="hcInc">Income</span></button>
         </div>
 
 
@@ -2459,11 +2464,15 @@
         <div id="secBackup">
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1.5">Backup &amp; Restore</div>
           <div class="vl-card overflow-hidden">
-            <button type="button" class="vl-row" id="dailyBackupToggleRow"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></span><span>Daily Auto Backup</span></span><span class="vl-switch" id="dailyBackupSwitch"></span></button>
+            <button type="button" class="vl-row" id="dailyBackupToggleRow"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></span><span>Daily Folder Backup</span></span><span class="vl-switch" id="dailyBackupSwitch"></span></button>
             <button type="button" class="vl-row" id="selectBackupFolderBtn"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></span><span id="backupFolderLabel">Select Backup Folder</span></span><span id="backupFolderBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--a)]/12 text-[var(--a)]">Choose</span></button>
             <button type="button" class="vl-row" id="openSnapshotsBtn"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg></span><span>7-Day Snapshots</span></span><span class="text-xs text-slate-400" id="snapCountLabel">0 / 7</span></button>
             <button type="button" class="vl-row" id="exportJsonBtn"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><span>Export Backup</span></span></button>
-            <label class="vl-row cursor-pointer"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0l-4 4m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><span>Import Backup</span></span><span class="text-xs font-bold text-[var(--a)]">Choose</span><input id="importJsonInp" type="file" accept=".json" class="hidden" /></label>
+            <button type="button" class="vl-row" id="driveSaveBtn"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 18a4 4 0 01-.6-7.95 6 6 0 0111.7 1.2A3.5 3.5 0 0117.5 18H16m-4 2v-8m0 0l-3 3m3-3l3 3"/></svg></span><span>Save to Drive</span></span></button>
+            <button type="button" class="vl-row" id="gdConnectBtn"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 18a4 4 0 01-.6-7.95 6 6 0 0111.7 1.2A3.5 3.5 0 0117.5 18z"/></svg></span><span>Daily Drive Backup</span></span><span class="vl-switch" id="gdState"></span></button>
+            <button type="button" class="vl-row" id="gdRestoreBtn"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 18a4 4 0 01-.6-7.95 6 6 0 0111.7 1.2A3.5 3.5 0 0117.5 18z"/></svg></span><span>Restore from Drive</span></span></button>
+            <button type="button" class="vl-row" id="glBtn"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 18a4 4 0 01-.6-7.95 6 6 0 0111.7 1.2A3.5 3.5 0 0117.5 18z"/></svg></span><span>Google Login</span></span><span id="glState" class="text-xs font-bold text-[var(--a)]">Turn on</span></button>
+            <label class="vl-row cursor-pointer"><span class="vl-row-left"><span class="vl-border-icon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0l-4 4m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span><span>Import Backup</span></span><span class="text-xs font-bold text-[var(--a)]">Choose</span><input id="importJsonInp" type="file" accept=".json,.txt,application/json,text/plain" class="hidden" /></label>
           </div>
         </div>
 
@@ -4130,8 +4139,8 @@
       const unseal = (key, str) => { try { const a=unb64(str); return nacl.secretbox.open(a.subarray(24),a.subarray(0,24),key)||null; } catch { return null; } };
       const kdf = (secret, salt, iter) => { const w=CryptoJS.PBKDF2(secret, CryptoJS.enc.Base64.parse(salt), {keySize:8, iterations:iter, hasher:CryptoJS.algo.SHA256}); return unb64(CryptoJS.enc.Base64.stringify(w)); };
       let DK = null;
-      try { const s=sessionStorage.getItem(DKS); if(s)DK=unb64(s); } catch {}
-      const rememberKey = k => { DK=k; try { if(k)sessionStorage.setItem(DKS,b64(k)); else sessionStorage.removeItem(DKS); } catch {} };
+      try { const s=localStorage.getItem(DKS); if(s)DK=unb64(s); } catch {}
+      const rememberKey = k => { DK=k; try { if(k)localStorage.setItem(DKS,b64(k)); else localStorage.removeItem(DKS); } catch {} };
       const readAuth = () => { try { return JSON.parse(localStorage.getItem(AUTHK)||'null'); } catch { return null; } };
       const vaultOn = () => !!readAuth()?.pinWrap;
       const hintNorm = h => String(h||'').trim().toUpperCase();
@@ -4149,7 +4158,6 @@
       const noteFail = () => { const f=failInfo(); f.n++; if(f.n%5===0)f.until=Date.now()+Math.min(900,30*2**(f.n/5-1))*1000; localStorage.setItem(FAILK,JSON.stringify(f)); };
       const noteOk = () => localStorage.removeItem(FAILK);
 
-      const SESSION_MAX_MS = 4 * 60 * 60 * 1000;
       const DOODLES = ['🦸','🤖','🦊','🦁','🐼','🦄','🐉','🥷','🧙','🐱','🐶','⚡','🦇','🕷️','🛡️','🐵','🐸','🦖'];
       const SAV_TYPES = ['Fixed Deposit', 'Recurring Deposit', 'Mutual Funds', 'Gold', 'Provident Fund'];
       const SYS_CATS = { 'Split':'🤝', 'Auto Pay':'🔄', 'Transfer':'🔁', 'Loan Payment':'🏦', 'EMI Payment':'📅', 'Debt Repayment':'🤲' };
@@ -4406,12 +4414,13 @@
         state.transactions=[];state.cards=[];state.banks=[];state.people=[];state.splits=[];state.loans=[];state.autopays=[];state.snapshots=[];
       }
       function lockVault(){
-        try{ if(tour.on)tourEnd(); }catch{} rememberKey(null); localStorage.removeItem(K.SESSION_TS); forgetState(); document.getElementById('recModal')?.remove(); document.getElementById('secModal')?.remove(); notifPanel.classList.add('hidden'); notifPanel.innerHTML='';
+        try{ if(tour.on)tourEnd(); }catch{} rememberKey(null); dropToken(); forgetState(); document.getElementById('recModal')?.remove(); document.getElementById('secModal')?.remove(); notifPanel.classList.add('hidden'); notifPanel.innerHTML='';
         state.navHistory=['home']; showPageDOM('home'); renderAll(); showAuth('login');
       }
       /* Another tab (or an older copy of the app) changed storage: never write stale data back over it */
       function syncFromStorage(){
         if(!hadVault)return;
+        if(DK&&!localStorage.getItem(DKS)){ lockVault(); return; }
         if(!vaultOn()){ rememberKey(null); forgetState(); hadVault=false; state.auth=null; renderAll(); showAuth('signup'); return; }
         if(DK && (localStorage.getItem('vl41_rev')||'')!==myRev){
           const raw=localStorage.getItem(VAULT+K.TX);
@@ -4454,7 +4463,6 @@
           if(String(t.id).startsWith('tx-split-inc-')){
             t.splitId=t.id.slice('tx-split-inc-'.length); t.id=`tx-split-exp-${t.splitId}`; t.type='expense'; t.category='Split';
           }
-          if(t.type==='savings'&&isCardTx(t)){ t.paymentMethod=''; t.debitBank=false; t.bankId=''; t.cardId=''; t.cardName=''; }
           if(t.type==='income'&&isCardTx(t)&&t.category!==BILL&&!t.groupId){ t.paymentMethod='Bank / Cash'; }
           if(t.category===BILL&&t.type==='expense'&&!isCardTx(t)&&t.cardId&&!t.groupId){
             t.groupId=`g-${t.id}`;
@@ -4628,13 +4636,6 @@
       confirmDeleteBtn.onclick = () => { const act=state.pendingDeleteAction; state.pendingDeleteAction=null; deleteModal.classList.remove('open'); if(act)withUndo(act); };
       document.querySelectorAll('.vl-modal').forEach(m=>m.addEventListener('click',(e)=>{if(e.target===m&&m.id!=='tourModal'){m.classList.remove('open');if(m.id==='txModal'){txEditId.value='';txEditGlow.classList.add('hidden');}}}));
 
-      function touchSession() { localStorage.setItem(K.SESSION_TS, String(Date.now())); }
-      function updateSessionTimer() {
-        const ts = Number(localStorage.getItem(K.SESSION_TS)||Date.now()), rem = SESSION_MAX_MS-(Date.now()-ts);
-        if(rem<=0&&authScreen.classList.contains('hidden')&&hasAccount()){lockVault();toast('Session expired. Please log in again.');}
-              }
-      setInterval(updateSessionTimer, 30000);
-
       function saveSnapshot() {
         try {
           const today=todayISO(), list=state.snapshots.filter(s=>s.date!==today);
@@ -4682,7 +4683,7 @@
         authScreen.classList.remove('hidden');
       }
       function enterApp(){
-        _backupSkip=false; touchSession(); authScreen.classList.add('hidden'); syncProfileUI(); commit(); renderAll(); setTimeout(shrinkStored,600); (pinLength()<6?askLongerPin():(state.auth&&state.auth.recSeen?maybeOfferTour():(document.getElementById('recModal')||showRecovery(setRecovery(),maybeOfferTour))));
+        _backupSkip=false; authScreen.classList.add('hidden'); syncProfileUI(); commit(); renderAll(); setTimeout(shrinkStored,600); (pinLength()<6?askLongerPin():(state.auth&&state.auth.recSeen?maybeOfferTour():(document.getElementById('recModal')||showRecovery(setRecovery(),maybeOfferTour))));
       }
       showSignupBtn.onclick=()=>{signupForm.reset();renderDoodles('signupDoodles','signupAvatarInp','🦸');loginForm.classList.add('hidden');signupForm.classList.remove('hidden');resetPinForm.classList.add('hidden');};
       showResetBtn.onclick=()=>{resetPinForm.reset();loginForm.classList.add('hidden');signupForm.classList.add('hidden');resetPinForm.classList.remove('hidden');};
@@ -4751,7 +4752,7 @@
           const rec={id:a.once?`apx-${a.id}-${a.once}`:`ap-${ym}-${a.id}`,apId:a.id,type:'expense',amount:num(a.amount),date:a.once||dateOf(day),note:`${a.title} (Auto Pay)`,category:a.category||'Auto Pay',paymentMethod:'UPI / Debit Card',bankId:a.assetId,createdAt:Date.now()};
           if(a.mode==='Credit Card')Object.assign(rec,{paymentMethod:'Credit Card',bankId:'',cardId:a.assetId,cardName:state.cards.find(c=>c.id===a.assetId)?.name||''});
           if(a.mode==='Savings'){rec.type='savings';rec.savKind=a.savKind||'recurring';
-            if(rec.savKind==='recurring')rec.savId=a.savId||'ap:'+a.id; else delete rec.savId;rec.debitBank=a.debitBank!==false;if(!rec.debitBank)rec.paymentMethod='';}
+            if(rec.savKind==='recurring')rec.savId=a.savId||'ap:'+a.id; else delete rec.savId;rec.debitBank=a.debitBank!==false; const sc=state.cards.find(c=>c.id===a.assetId); if(sc)Object.assign(rec,rec.debitBank?{paymentMethod:'Credit Card',bankId:'',cardId:sc.id,cardName:sc.name}:{bankId:''}); if(!rec.debitBank)rec.paymentMethod='';}
           if(a.mode==='Income'){rec.type='income';rec.paymentMethod='Bank / Cash';}
           const err=(a.mode==='Income'&&!state.banks.some(b=>b.id===a.assetId))?'Select a bank account':problem([rec]);
           if(err){a.failed={ym,reason:err};return;}
@@ -5139,18 +5140,6 @@
       document.addEventListener('click',e=>{const r=e.target.closest('[data-bd-go]'); if(r)showRecord(r.dataset.bdGo);});
       document.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest?.('[data-bd-go]'); if(r)showRecord(r.dataset.bdGo);}});
       /* counts and totals under the Home icons */
-      function renderHomeCounts(){
-        const set=(id,amt)=>{const a=document.getElementById('ha'+id); if(a) a.textContent=fmt(amt);};
-        const cats=[...new Set(state.transactions.filter(t=>t.type==='savings').map(t=>t.category))];
-        const sav=cats.flatMap(savGroups).filter(g=>Math.round(g.net)>0);
-        set('Sav',sav.reduce((s,g)=>s+g.net,0));
-        const loans=state.loans.filter(l=>Math.round(loanLeft(l))>0);
-        set('Loan',loans.reduce((s,l)=>s+loanLeft(l),0));
-        const aps=state.autopays.filter(a=>a.enabled&&!a.done&&a.mode!=='Income');
-        set('Ap',aps.reduce((s,a)=>s+num(a.amount),0));
-        const inc=state.transactions.filter(t=>isIncome(t)&&t.date?.startsWith(curYM()));
-        set('Inc',total(inc));
-      }
       function apCardHTML(a){
         return`<div class="vl-card p-4 flex items-center justify-between gap-2">${catChip(a.category,a.mode==='Income'?'income':'expense','w-10 h-10')}<div class="min-w-0 flex-1 space-y-1"><div class="text-sm font-extrabold truncate">${esc(a.title)}</div><div class="text-xs text-slate-400">${a.once?'One time':'Day '+esc(a.day)} · ${esc(a.mode)} · ${esc(a.category)} · ${fmt(a.amount)}</div><div>${dueBadge(a,a.enabled)}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" data-toggle-ap="${esc(a.id)}" class="vl-switch ${a.enabled?'on':''} ${a.once&&a.done?'hidden':''}"></button><button type="button" data-ap-more="${esc(a.id)}" class="vl-more-btn">${SVG_MORE}</button></div></div>`;
       }
@@ -5234,9 +5223,10 @@
           : state.categories.filter(c=>c.type===(state.apModeVal==='Income'?'income':'expense')&&c.name!==BILL).map(c=>({label:c.name,value:c.name}));
         if(!apCats.some(c=>c.value===state.apCatVal))state.apCatVal=state.categories.find(c=>c.isDefault&&apCats.some(x=>x.value===c.name))?.name||apCats[0]?.value||'';
         renderCDD('apCatMount',apCats,state.apCatVal,(v)=>{state.apCatVal=v;renderManage();});
-        const apAssets=state.apModeVal==='Credit Card'?orderedCreditCards(state.cards):activeBanks();
+        const apAssets=state.apModeVal==='Credit Card'?orderedCreditCards(state.cards):(state.apModeVal==='Savings'?[...activeBanks(),...orderedCreditCards(state.cards)]:activeBanks());
+        const isCardId=id=>state.cards.some(c=>c.id===id);
         if(!apAssets.some(x=>x.id===state.apAssetVal))state.apAssetVal=apAssets[0]?.id||'';
-        renderCDD('apAssetMount',apAssets.map(x=>({label:state.apModeVal==='Credit Card'?cardLabel(x):x.name,value:x.id})),state.apAssetVal,(v)=>{state.apAssetVal=v;});
+        renderCDD('apAssetMount',apAssets.map(x=>({label:isCardId(x.id)?'Card: '+cardLabel(x):x.name,value:x.id})),state.apAssetVal,(v)=>{state.apAssetVal=v;});
 
         const sav=state.apModeVal==='Savings';
         state.apWhen=state.apWhen||'monthly';
@@ -5244,7 +5234,7 @@
         const once=state.apWhen==='once';
         apDayWrap.classList.toggle('hidden',once); apDateWrap.classList.toggle('hidden',!once);
         if(once){ if(!apDateInp.value)apDateInp.value=todayISO(); apDateInp.min=todayISO(); }
-        apDebitChk.parentElement.lastChild.textContent=once?' Debit from bank account':' Debit from bank account every month';
+        apDebitChk.parentElement.lastChild.textContent=once?' Take money from this bank or card':' Take money from this bank or card every month';
         apDebitWrap.classList.toggle('hidden',!sav); apDebitWrap.classList.toggle('flex',sav);
         savPickers('ap',state.apCatVal,sav);
         apAssetMount.classList.remove('hidden');
@@ -5549,7 +5539,7 @@
         return (map.find(m=>m[0].test(s))||[,'Analyzing features…'])[1];
       }
 
-      function renderAll(){ syncProfileUI();renderHomeCounts();renderIncome(); renderHome(); renderVaultMind(); renderAnalytics(); renderBankDetail(); renderTransactions(); renderSplits(); renderCards(); renderAllCardsPage(); renderSavingsPage(); renderManage(); dailyBackupSwitch.classList.toggle('on', localStorage.getItem(K.BACKUP_ON)==='true'); }
+      function renderAll(){ syncProfileUI();renderIncome(); renderHome(); renderVaultMind(); renderAnalytics(); renderBankDetail(); renderTransactions(); renderSplits(); renderCards(); renderAllCardsPage(); renderSavingsPage(); renderManage(); dailyBackupSwitch.classList.toggle('on', localStorage.getItem(K.BACKUP_ON)==='true'); }
 
       const isBillForm = () => txTypeVal.value==='expense' && state.txCatVal===BILL;
       const show = (el,on,flex) => { el.classList.toggle('hidden',!on); if(flex)el.classList.toggle('flex',on); };
@@ -5560,11 +5550,11 @@
         renderCDD('txCatMount',cats,state.txCatVal,(v)=>{state.txCatVal=v;txForm.querySelector('.vl-fix')?.remove();syncTxModalDropdowns();});
         const bill=isBillForm();
         const modes=[{label:'UPI / Debit Card',value:'UPI / Debit Card'},{label:'Bank / Cash',value:'Bank / Cash'}];
-        if(type==='expense')modes.push({label:'Credit Card',value:'Credit Card'});
+        if(type!=='income')modes.push({label:'Credit Card',value:'Credit Card'});
         if(!modes.some(m=>m.value===state.txPayVal))state.txPayVal='UPI / Debit Card';
         renderCDD('txPayMount',modes,state.txPayVal,(v)=>{state.txPayVal=v;syncTxModalDropdowns();});
         const debit=type!=='savings'||txDebitChk.checked;
-        const viaCard=type==='expense'&&!bill&&state.txPayVal==='Credit Card';
+        const viaCard=type!=='income'&&!bill&&debit&&state.txPayVal==='Credit Card';
         show(txDebitWrap,type==='savings',true);
         savPickers('tx',state.txCatVal,type==='savings',txEditId.value?savKey(state.transactions.find(t=>t.id===txEditId.value)||{}):undefined);
         show(txPayMount,type!=='income'&&!bill&&debit);
@@ -5624,8 +5614,8 @@
           if(amount>Math.round(due))return `Card outstanding is only ${fmt(due)}`;
           records=billRecords(f.cardId,f.bankId,amount,f.date,f.note,old?.groupId);
         }else{
-          const viaCard=f.type==='expense'&&f.paymentMethod==='Credit Card';
           const debit=f.type!=='savings'||f.debitBank!==false;
+          const viaCard=f.type!=='income'&&debit&&f.paymentMethod==='Credit Card';
           const rec={...(old||{}),id:f.id||`tx-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,type:f.type,amount,date:f.date,note:f.note||f.category,category:f.category,
             paymentMethod:viaCard?'Credit Card':(!debit?'':(f.type==='income'?'Bank / Cash':f.paymentMethod)),
             bankId:viaCard?'':f.bankId,cardId:viaCard?f.cardId:'',cardName:viaCard?(state.cards.find(c=>c.id===f.cardId)?.name||''):'',createdAt:old?.createdAt||Date.now()};
@@ -6052,7 +6042,7 @@
           r.onsuccess=()=>{try{const tx=r.result.transaction('h',mode),st=tx.objectStore('h'),q=mode==='readwrite'?st.put(value,'dir'):st.get('dir');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);}catch{res(null);}};
         }catch{res(null);}});
       }
-      handleStore('readonly').then(h=>{if(h&&!state.dirHandle)state.dirHandle=h;});
+      const dirReady=handleStore('readonly').then(h=>{if(h&&!state.dirHandle)state.dirHandle=h;});
       async function pickFolder(){
         if(!canPickFolder())return 'unsupported';
         try{
@@ -6062,18 +6052,16 @@
           return 'ok';
         }catch(err){ return err&&err.name==='AbortError'?'cancel':'unsupported'; }
       }
-      /* Folder backups: remove files older than 14 days, but always leave the newest 7. Other files are never touched. */
+      /* Folder backups: keep only the newest 3. Other files are never touched. */
       async function pruneBackups(dir){
         try{
-          const re=/^VaultLedger_Backup_(\d{4}-\d{2}-\d{2})\.json$/, found=[];
-          for await (const [name,h] of dir.entries()){ const m=h.kind==='file'&&re.exec(name); if(m)found.push({name,date:m[1]}); }
-          found.sort((a,b)=>b.date.localeCompare(a.date));
-          const d=new Date(todayISO()+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()-14); const cutoff=d.toISOString().slice(0,10);
-          for(const f of found.slice(7)) if(f.date<cutoff){ try{await dir.removeEntry(f.name);}catch{} }
+          const re=/^VaultLedger_Backup_\d{4}-\d{2}-\d{2}\.json$/, found=[];
+          for await (const [name,h] of dir.entries()) if(h.kind==='file'&&re.test(name))found.push(name);
+          for(const name of found.sort().reverse().slice(3)){ try{await dir.removeEntry(name);}catch{} }
         }catch{}
       }
       /* returns 'folder', 'download' or 'denied' */
-      async function writeBackup(){
+      async function writeBackup(quiet){
         const today=todayISO(), json=backupText(), name=`VaultLedger_Backup_${today}.json`;
         if(state.dirHandle&&canPickFolder()){
           try{
@@ -6085,6 +6073,7 @@
             localStorage.setItem(K.BACKUP_DONE,today); return 'folder';
           }catch{}
         }
+        if(quiet)return 'skipped';
         const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
         localStorage.setItem(K.BACKUP_DONE,today); return 'download';
       }
@@ -6096,17 +6085,188 @@
         backupMsg.textContent=!canPickFolder()
           ? `This browser can't use a folder, so ${mode==='enable'?'daily backups':'today\'s backup'} will be saved to Downloads.`
           : (state.dirHandle?`Save today's backup to ${label?`your folder "${label}"`:'your chosen folder'}?`:"Choose a folder to save today's backup.");
-        if(canPickFolder())backupMsg.textContent+=' Folder backups older than 14 days are deleted; the newest 7 are always kept.';
+        if(canPickFolder())backupMsg.textContent+=' Only the newest 3 folder backups are kept.';
         backupModal.classList.add('open');
       }
+      const hasData=()=>['transactions','banks','cards','loans','autopays','people','splits'].some(k=>state[k].length);
+      const BK_HOLD='vl_bk_hold';
+      function vlAsk(title,msg,ok,onOk,onNo){
+        document.getElementById('askModal')?.remove();
+        const m=document.createElement('div'); m.id='askModal'; m.className='vl-modal open'; m.style.cssText='z-index:120;align-items:center;padding:20px';
+        m.innerHTML=`<div class="vl-card w-full max-w-xs p-6 space-y-3 text-center"><h3 class="text-base font-extrabold">${esc(title)}</h3><p class="text-xs text-slate-500 dark:text-slate-400">${esc(msg)}</p><div class="flex gap-2"><button type="button" data-a="no" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold border-0 cursor-pointer">Later</button><button type="button" data-a="ok" class="flex-1 py-2.5 rounded-xl vl-hero text-white text-xs font-bold border-0 cursor-pointer">${esc(ok)}</button></div></div>`;
+        m.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a; if(!a)return; m.remove(); if(a==='ok')onOk(); else onNo?.();};
+        document.body.appendChild(m);
+      }
+      /* a brand new account: the first backup waits for another day, so an empty vault never replaces good files */
+      async function afterFolder(first){
+        localStorage.setItem(K.BACKUP_ON,'true');
+        if(first&&!hasData()){ localStorage.setItem(BK_HOLD,todayISO()); renderAll(); return toast('Folder selected. Backups start from tomorrow'); }
+        const r=hasData()?await writeBackup():''; renderAll(); toast(r==='folder'?'Backup saved to your folder':'Folder selected');
+      }
+      let _folderAsked=false;
+      async function askFolder(){
+        await dirReady;
+        if(_folderAsked||localStorage.getItem('vl_drive_on')||!canPickFolder()||state.dirHandle||tour.on||!authScreen.classList.contains('hidden')||state.page!=='home'||document.querySelector('.vl-modal.open'))return;
+        _folderAsked=true;
+        vlAsk('Choose a backup folder','Daily backup is off until a folder is chosen. Only the newest 3 backups are kept.','Choose folder',
+          async()=>{ const first=!localStorage.getItem(K.BACKUP_LABEL); if(await pickFolder()==='ok')await afterFolder(first); else toast('No folder chosen'); },
+          ()=>{_backupSkip=true;});
+      }
+
+      /* ===== Google Drive backup. Paste the OAuth "Web client ID" between the quotes below to switch it on. ===== */
+      const GCID = window.VL_GCID || (location.protocol==='https:' ? '925122277578-lt51dvm6tat5di8eqflfa5nr1q7ukbav.apps.googleusercontent.com' : '');
+      const DRIVE_ON='vl_drive_on', DRIVE_DONE='vl_drive_done', DRIVE_DIR='VaultLedger Backups', BK_RE=/^VaultLedger_Backup_\d{4}-\d{2}-\d{2}\.json$/;
+      let gTok=null, gExp=0, _driveSkip=false;
+      try{ const t=JSON.parse(localStorage.getItem('vl_gtok')||'null'); if(t&&Date.now()<t.e){gTok=t.t;gExp=t.e;} }catch{}
+      const dropToken=()=>{ gTok=null; localStorage.removeItem('vl_gtok'); };
+      function loadGis(){ if(!GCID||window.google?.accounts?.oauth2||document.getElementById('gisJs'))return; const j=document.createElement('script'); j.id='gisJs'; j.src='https://accounts.google.com/gsi/client'; j.onerror=()=>j.remove(); document.head.appendChild(j); }
+      loadGis();
+      function gToken(quiet){
+        if(gTok&&Date.now()<gExp)return Promise.resolve(gTok);
+        if(!window.google?.accounts?.oauth2){ loadGis(); return Promise.reject(new Error('Google not reachable. Check internet and try again')); }
+        return new Promise((res,rej)=>{
+          const fail=()=>rej(new Error('Google sign-in was not completed'));
+          google.accounts.oauth2.initTokenClient({client_id:GCID,scope:'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.appdata',error_callback:fail,
+            callback:r=>{ if(r.error)return fail(); gTok=r.access_token; gExp=Date.now()+(Number(r.expires_in||3600)-60)*1000; localStorage.setItem('vl_gtok',JSON.stringify({t:gTok,e:gExp})); res(gTok); }}).requestAccessToken(quiet?{prompt:''}:{});
+        });
+      }
+      async function gApi(path,opt={}){
+        const r=await fetch('https://www.googleapis.com/'+path,{...opt,headers:{Authorization:'Bearer '+gTok,...opt.headers}});
+        if(!r.ok){ if(r.status===401)dropToken(); throw new Error('Google Drive did not respond ('+r.status+')'); }
+        return r;
+      }
+      const gList=async q=>(await (await gApi('drive/v3/files?pageSize=100&fields=files(id,name)&orderBy=createdTime&q='+encodeURIComponent(q))).json()).files||[];
+      async function driveFolder(){
+        const mime='application/vnd.google-apps.folder', f=(await gList(`name='${DRIVE_DIR}' and mimeType='${mime}' and trashed=false`))[0];
+        if(f)return f.id;
+        return (await (await gApi('drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:DRIVE_DIR,mimeType:mime})})).json()).id;
+      }
+      const driveFiles=async dir=>(await gList(`'${dir}' in parents and trashed=false`)).filter(f=>BK_RE.test(f.name)).sort((a,b)=>b.name.localeCompare(a.name));
+      async function driveBackup(quiet,silent){
+        await gToken(quiet); if(!hasData())return;
+        const dir=await driveFolder(), name=`VaultLedger_Backup_${todayISO()}.json`, json=backupText();
+        const same=(await driveFiles(dir)).find(f=>f.name===name);
+        if(same) await gApi(`upload/drive/v3/files/${same.id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:json});
+        else{ const b='vl'+Date.now(), body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name,parents:[dir]})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${json}\r\n--${b}--`;
+          await gApi('upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body}); }
+        for(const f of (await driveFiles(dir)).slice(3)) await gApi('drive/v3/files/'+f.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'});
+        if(localStorage.getItem(GLOGIN))await keyWrite();
+        localStorage.setItem(DRIVE_DONE,todayISO()); if(!silent)toast('Backup saved to Google Drive');
+      }
+      async function driveRestore(){
+        await gToken();
+        const f=(await driveFiles(await driveFolder()))[0];
+        if(!f)return toast('No backup found in Google Drive');
+        const text=await (await gApi(`drive/v3/files/${f.id}?alt=media`)).text();
+        vlAsk('Restore from Drive?',`The backup of ${f.name.slice(19,29)} will replace the data on this phone.`,'Restore',()=>{ try{importBackup(text);}catch{toast('Backup file is damaged');} });
+      }
+      /* ===== Google Login: the unlock key is kept in the app's hidden folder of the user's own Drive. Optional, off by default. ===== */
+      const GLOGIN='vl_glogin', KEYFILE='vaultledger-key.json';
+      const keyId=async()=>((await (await gApi('drive/v3/files?spaces=appDataFolder&fields=files(id)&q='+encodeURIComponent(`name='${KEYFILE}'`))).json()).files||[])[0]?.id;
+      const keyRead=async id=>id?JSON.parse(await (await gApi(`drive/v3/files/${id}?alt=media`)).text()):null;
+      async function keyWrite(){
+        if(!DK)return;
+        const id=await keyId(), json=JSON.stringify({v:1,key:b64(DK),auth:readAuth()||state.auth,user:state.userName});
+        if(id)return gApi(`upload/drive/v3/files/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:json});
+        const b='vl'+Date.now(), body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:KEYFILE,parents:['appDataFolder']})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${json}\r\n--${b}--`;
+        await gApi('upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});
+      }
+      async function gLoginOn(){
+        await gToken();
+        const old=await keyRead(await keyId());
+        const finish=async()=>{ await keyWrite(); localStorage.setItem(GLOGIN,'true'); localStorage.setItem(DRIVE_ON,'true'); renderDrive(); if(hasData())await driveBackup(); toast('Google Login is on'); };
+        if(old&&old.key!==b64(DK))return vlAsk('Replace Google Login?','This Google account is linked to another VaultLedger account. Replace it with this one?','Replace',()=>finish().catch(driveFail));
+        await finish();
+      }
+      async function gLoginOff(){
+        await gToken(); const id=await keyId(); if(id)await gApi('drive/v3/files/'+id,{method:'DELETE'});
+        localStorage.removeItem(GLOGIN); renderDrive(); toast('Google Login is off');
+      }
+      async function gSignIn(){
+        await gToken();
+        const kf=await keyRead(await keyId());
+        if(!kf)return toast('Google Login is not set up yet. Log in with PIN, then turn it on in Profile');
+        const key=unb64(kf.key), fresh=!hasAccount();
+        if(!fresh){
+          const raw=localStorage.getItem(VAULT+K.TX);
+          if(!raw||!unseal(key,raw))return toast('This Google account is linked to a different account. Use your PIN');
+          rememberKey(key); hadVault=true; reloadState();
+        }else{
+          state.userName=kf.user||'Vault User'; localStorage.setItem(K.USER,state.userName);
+          hadVault=false; rememberKey(key); state.auth=kf.auth; localStorage.setItem(AUTHK,JSON.stringify(kf.auth)); hadVault=true;
+          persistAll(); reloadState();
+        }
+        localStorage.setItem(GLOGIN,'true'); localStorage.setItem(DRIVE_ON,'true'); renderDrive();
+        enterApp();
+        if(fresh){
+          const f=(await driveFiles(await driveFolder()))[0];
+          if(!f)return toast('Logged in. No backup found in Google Drive');
+          importBackup(await (await gApi(`drive/v3/files/${f.id}?alt=media`)).text());
+        }
+      }
+      const driveFail=e=>toast(e?.message||'Google Drive backup failed');
+      async function driveConnect(){
+        await gToken(); localStorage.setItem(DRIVE_ON,'true'); renderDrive();
+        if(!hasData())return driveRestore();
+        await driveBackup();
+      }
+      function renderDrive(){ gdState.classList.toggle('on',!!localStorage.getItem(DRIVE_ON)); glState.textContent=localStorage.getItem(GLOGIN)?'On':'Turn on'; driveSaveBtn.classList.toggle('hidden',!!GCID); gLoginBtn.classList.toggle('hidden',!GCID); }
+      const needId=()=>{ if(!GCID)toast('Google Drive is not set up yet'); return !GCID; };
+      gdConnectBtn.onclick=()=>{ if(needId())return;
+        if(!localStorage.getItem(DRIVE_ON))return driveConnect().catch(driveFail);
+        localStorage.removeItem(DRIVE_ON); dropToken(); renderDrive(); toast('Drive backup off. Files in your Drive stay there'); };
+      gdRestoreBtn.onclick=()=>{ if(needId())return; driveRestore().then(()=>{localStorage.setItem(DRIVE_ON,'true');renderDrive();}).catch(driveFail); };
+      glBtn.onclick=()=>{ if(needId())return;
+        if(!localStorage.getItem(GLOGIN))return vlAsk('Turn on Google Login?','You can open the app with your Google account without a PIN. Anyone who can use that account, including on this phone, can then open your data.','Turn on',()=>gLoginOn().catch(driveFail));
+        vlAsk('Turn off Google Login?','You will need your PIN to log in.','Turn off',()=>gLoginOff().catch(driveFail)); };
+      gLoginBtn.onclick=()=>gSignIn().catch(driveFail);
+      renderDrive();
+
+      /* folder chosen: save without asking. The browser may still ask once for permission to use the folder. */
+      let _folderBusy=false;
+      async function autoFolder(){
+        if(_folderBusy)return; _folderBusy=true;
+        try{ const r=await writeBackup();
+          if(r==='denied'){_backupSkip=true; toast('Folder permission not given, so no folder backup yet');}
+          else toast(r==='folder'?'Backup saved to your folder':'Backup saved to Downloads');
+        }finally{_folderBusy=false;}
+      }
+      /* After an edit: re-save today's copy, only when it can be done without any window or question */
+      const dataSig=()=>JSON.stringify(backupData())+'|'+localStorage.getItem('vl_bank_limit')+'|'+localStorage.getItem('vl_card_limit');
+      let _sig={folder:null,drive:null}, _saveT=0, _saving=false;
+      const locked=()=>!DK||!authScreen.classList.contains('hidden');
+      async function resave(){
+        if(_saving){ queueResave(); return; }
+        if(locked()||!hasData())return;
+        _saving=true;
+        const sig=dataSig();
+        try{
+          if(sig!==_sig.folder&&localStorage.getItem(K.BACKUP_ON)==='true'&&localStorage.getItem(BK_HOLD)!==todayISO()&&canPickFolder()&&state.dirHandle&&await state.dirHandle.queryPermission({mode:'readwrite'})==='granted'){
+            await writeBackup(true); _sig.folder=sig;
+          }
+          if(sig!==_sig.drive&&GCID&&localStorage.getItem(DRIVE_ON)&&gTok&&Date.now()<gExp&&navigator.onLine){ await driveBackup(true,true); _sig.drive=sig; }
+        }catch{}finally{_saving=false;}
+      }
+      function queueResave(){ clearTimeout(_saveT); _saveT=setTimeout(resave,3000); }
+      /* runs before the tap does its work, so the first reading is the data as it was */
+      for(const ev of ['click','submit','change','pointerup']) document.addEventListener(ev,()=>{ if(locked())return; if(_sig.folder===null){const s=dataSig();_sig={folder:s,drive:s};} queueResave(); },true);
+      document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&_sig.folder!==null){ clearTimeout(_saveT); resave(); } });
       function maybeAskBackup(){
         if(document.querySelector('#pinUpModal.open'))return;
-        if(_backupSkip||tour.on||localStorage.getItem(K.BACKUP_ON)!=='true'||!authScreen.classList.contains('hidden'))return;
+        if(tour.on||!authScreen.classList.contains('hidden')||document.querySelector('#askModal,#importPinModal.open,#recModal'))return;
+        if(!hasData())return;
+        const folderDue=!_backupSkip&&localStorage.getItem(K.BACKUP_ON)==='true'&&localStorage.getItem(K.BACKUP_DONE)!==todayISO()&&localStorage.getItem(BK_HOLD)!==todayISO();
+        if(!folderDue){
+          if(GCID&&!_driveSkip&&localStorage.getItem(DRIVE_ON)&&localStorage.getItem(DRIVE_DONE)!==todayISO()&&state.auth?.tourSeen&&!document.querySelector('.vl-modal.open'))
+            { if(!navigator.onLine||!window.google?.accounts?.oauth2){ loadGis(); return; } _driveSkip=true; driveBackup(true).catch(driveFail); }
+          return;
+        }
         if(localStorage.getItem(K.BACKUP_DONE)===todayISO()||document.querySelector('#backupModal.open,#tourModal.open'))return;
         if(state.auth&&!state.auth.tourSeen)return;
+        if(canPickFolder()&&state.dirHandle)return void autoFolder();
         askBackup('daily');
       }
-      document.addEventListener('click',e=>{ if(!e.target.closest('#backupModal,#dailyBackupToggleRow,#selectBackupFolderBtn,#logoutRowBtn,#logoutModal,#vlTour,#tourModal'))maybeAskBackup(); },true);
+      document.addEventListener('click',e=>{ if(!e.target.closest('#backupModal,#dailyBackupToggleRow,#selectBackupFolderBtn,#logoutRowBtn,#logoutModal,#vlTour,#tourModal,#askModal,#gdConnectBtn,#gdRestoreBtn,#glBtn'))maybeAskBackup(); },true);
       backupLaterBtn.onclick=()=>{_backupSkip=true;backupModal.classList.remove('open');};
       backupAllowBtn.onclick=async()=>{
         if(backupAllowBtn.textContent==='OK'){backupModal.classList.remove('open');return;}
@@ -6121,17 +6281,17 @@
       /* turning it on asks for the folder first; the switch only moves once a folder is chosen */
       dailyBackupToggleRow.onclick=async()=>{
         if(localStorage.getItem(K.BACKUP_ON)==='true'){localStorage.setItem(K.BACKUP_ON,'false');renderAll();toast('Daily backup off');return;}
-        const r=await pickFolder();
+        const first=!localStorage.getItem(K.BACKUP_LABEL), r=await pickFolder();
         if(r==='cancel')return toast('No folder chosen. Daily backup is still off.');
         if(r==='unsupported')return askBackup('enable');
-        localStorage.setItem(K.BACKUP_ON,'true');renderAll();
-        toast(await writeBackup()==='folder'?'Daily backup on. Saved to your folder.':'Daily backup on');
+        await afterFolder(first);
       };
       selectBackupFolderBtn.onclick=async()=>{
-        const r=await pickFolder();
+        const first=!localStorage.getItem(K.BACKUP_LABEL), r=await pickFolder();
         if(r==='unsupported')return toast("This browser can't use a folder. Backups go to Downloads.");
         if(r==='cancel')return toast('No folder chosen');
-        if(localStorage.getItem(K.BACKUP_ON)==='true')await writeBackup();
+        if(first&&!hasData())return afterFolder(true);
+        if(localStorage.getItem(K.BACKUP_ON)==='true'&&hasData())await writeBackup();
         renderAll(); toast(`Folder selected: ${localStorage.getItem(K.BACKUP_LABEL)}`);
       };
       /* ===== Guided tour: shown once per account ===== */
@@ -6157,8 +6317,9 @@
       ];
       function tourBuild(){
         const el=document.createElement('div'); el.id='vlTour';
-        el.innerHTML='<div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-cover"></div><div class="vl-tour-ring"></div><div class="vl-tour-tip"><div class="vl-tour-text"></div><div class="flex items-center justify-between gap-3 mt-2.5"><span class="vl-tour-count"></span><div class="flex gap-2"><button type="button" class="vl-tour-next">Next</button></div></div></div>';
+        el.innerHTML='<div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-shade"></div><div class="vl-tour-cover"></div><div class="vl-tour-ring"></div><div class="vl-tour-tip"><div class="vl-tour-text"></div><div class="flex items-center justify-between gap-3 mt-2.5"><span class="vl-tour-count"></span><div class="flex gap-2"><button type="button" class="vl-tour-cancel" style="background:transparent;border:0;font-size:12px;font-weight:700;opacity:.65;cursor:pointer;color:inherit">Cancel</button><button type="button" class="vl-tour-next">Next</button></div></div></div>';
         document.body.appendChild(el); tour.el=el;
+        el.querySelector('.vl-tour-cancel').onclick=e=>{e.stopPropagation();tourCancel();};
         el.querySelector('.vl-tour-next').onclick=e=>{e.stopPropagation();tourShow(tour.i+1);};
       }
       function tourPlace(){
@@ -6206,16 +6367,27 @@
       function tourEnd(finished){
         tour.run++; tour.on=false; tour.el?.remove(); tour.el=null;
         txModal.classList.remove('open'); quickInp.value='';
-        if(finished){ tourSeen(); gotoPage('home'); toast('Tour finished'); }
+        if(finished){ tourSeen(); gotoPage('home'); toast('Tour finished'); setTimeout(askFolder,600); }
       }
+      function tourCancel(){ if(tour.on)tourEnd(); tourSeen(); gotoPage('home'); setTimeout(askFolder,600); }
+      tourNoBtn.onclick=tourCancel;
       function tourSeen(){ state.auth={...state.auth,tourSeen:true}; saveAuth(); tourModal.classList.remove('open'); }
-      function maybeOfferTour(){ if(hasAccount()&&!state.auth.tourSeen&&!tour.on)setTimeout(()=>{ if(authScreen.classList.contains('hidden'))tourModal.classList.add('open'); },350); }
+      function maybeOfferTour(){ if(!hasAccount()||tour.on)return; if(state.auth.tourSeen)return void setTimeout(askFolder,600); setTimeout(()=>{ if(authScreen.classList.contains('hidden'))tourModal.classList.add('open'); },350); }
       tourGoBtn.onclick=()=>{tourModal.classList.remove('open');tourStart();};
       window.addEventListener('resize',tourPlace);
       window.addEventListener('scroll',tourPlace,true);
 
       openSnapshotsBtn.onclick=()=>{infoTitle.textContent='7-Day Snapshots';infoBody.innerHTML=state.snapshots.map(s=>`<div class="vl-card p-3 flex justify-between items-center"><span>${s.date} (${s.txCount} tx)</span><button type="button" data-restore-snap="${s.date}" class="px-2.5 py-1 rounded-lg bg-[var(--a)] text-white text-[10px] font-bold">Restore</button></div>`).join('')||'<p>No snapshots yet.</p>';infoModal.classList.add('open');infoBody.querySelectorAll('[data-restore-snap]').forEach(btn=>btn.onclick=()=>{const sn=state.snapshots.find(x=>x.date===btn.dataset.restoreSnap);if(sn?.data){restoreData(JSON.parse(JSON.stringify(sn.data)));infoModal.classList.remove('open');renderAll();toast('Restored');}});};
       exportJsonBtn.onclick=()=>{const blob=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`VaultLedger_${todayISO()}.json`;a.click();toast('Backup exported');};
+      /* Android's share menu rejects .json files, so the shared copy is a .txt with the same locked contents. */
+      driveSaveBtn.onclick=async()=>{
+        const file=new File([backupText()],`VaultLedger_Backup_${todayISO()}.txt`,{type:'text/plain'});
+        if(navigator.canShare?.({files:[file]})){
+          try{ await navigator.share({files:[file],title:file.name}); return; }
+          catch(err){ if(err?.name==='AbortError')return; }
+        }
+        const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();toast('Sharing not available. File downloaded, upload it to Drive');
+      };
       function restoreData(p){
         if(!p||!['transactions','banks','cards'].some(k=>Array.isArray(p[k])))throw new Error('not a backup');
         const keep=new Map(state.people.map(x=>[x.id,x.avatar]));
@@ -6665,20 +6837,9 @@
       freshStartBtn.onclick=()=>openWipeAllBtn.onclick();
 
       /* ----- logout with an optional backup ----- */
-      function askLogout(){
-        logoutFolderBtn.classList.toggle('hidden',!canPickFolder());
-        logoutFolderBtn.textContent='To folder';
-        logoutModal.classList.add('open');
-      }
-      const finishLogout=msg=>{logoutModal.classList.remove('open');lockVault();if(msg)toast(msg);};
-      logoutPlainBtn.onclick=()=>finishLogout('');
-      logoutDownloadBtn.onclick=()=>{exportJsonBtn.onclick();finishLogout('Backup downloaded');};
-      logoutFolderBtn.onclick=async()=>{
-        if(!state.dirHandle){const r=await pickFolder();if(r!=='ok')return toast('No folder chosen. You are still logged in.');}
-        const r=await writeBackup();
-        if(r==='denied')return toast('Folder permission not given. You are still logged in.');
-        finishLogout(r==='folder'?'Backup saved to your folder':'Folder not usable. Backup downloaded.');
-      };
+      function askLogout(){ logoutModal.classList.add('open'); }
+      const finishLogout=()=>{logoutModal.classList.remove('open');lockVault();};
+      logoutPlainBtn.onclick=finishLogout;
 
       /* ===== v43: undo, swipe on every list, drag to reorder ===== */
       let undoTimer=null, undoSnap=null, swallowClick=0;
@@ -6905,10 +7066,11 @@
       new MutationObserver(()=>{tapSizes.disconnect();homeBankCarousel.querySelectorAll('.vl-slide[data-open-bank-detail]').forEach(x=>{placeTap(x);tapSizes.observe(x);});}).observe(homeBankCarousel,{childList:true});
       /* Boot */
       setInterval(()=>{ if(authScreen.classList.contains('hidden')&&runAutoPays())renderAll(); }, 60000);
-      const _hasValidSession = localStorage.getItem(K.SESSION_TS) && (Date.now() - Number(localStorage.getItem(K.SESSION_TS)) < SESSION_MAX_MS);
+      { const raw=DK&&localStorage.getItem(VAULT+K.TX); if(raw&&!unseal(DK,raw))rememberKey(null); }
+      let _hasValidSession = !!DK;
       if(!vaultOn()){
         migrate();
-        if(state.auth?.pin) createVault(state.auth.pin, state.auth.hint);   /* upgrade from an older version */
+        if(state.auth?.pin){ createVault(state.auth.pin, state.auth.hint); _hasValidSession=!!localStorage.getItem(K.SESSION_TS); }   /* upgrade from an older version */
       }else{
         LEGACY_KEYS().forEach(k=>localStorage.removeItem(k));
         if(DK&&_hasValidSession) reloadState();
@@ -6916,7 +7078,6 @@
       applyTheme(); syncProfileUI(); renderAll();
       if(hasAccount()&&_hasValidSession&&DK){ authScreen.classList.add('hidden'); commit(); renderAll(); if(pinLength()<6)askLongerPin(); else maybeOfferTour(); }
       else { if(vaultOn()){ rememberKey(null); forgetState(); renderAll(); } showAuth(hasAccount()?'login':'signup'); }
-      updateSessionTimer();
       setTimeout(()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); }, 5000);
       window.addEventListener('error',()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); });
     })();
