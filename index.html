@@ -2175,7 +2175,7 @@
           class="w-full px-4 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-center text-2xl font-mono font-extrabold tracking-[0.55em] focus:outline-none focus:ring-2 focus:ring-[var(--a)]" />
         <p id="loginErr" role="alert" class="text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 rounded-xl py-2 text-center hidden"></p>
         <div class="flex items-center justify-between text-xs pt-1">
-          <button type="button" id="showSignupBtn" class="font-bold text-[var(--a)] dark:text-[var(--al)]">Create Account</button>
+          <button type="button" id="showSignupBtn" class="font-bold text-[var(--a)] dark:text-[var(--al)] mx-auto text-[13px]">New here? Create account with PIN</button>
           <button type="button" id="showResetBtn" class="font-semibold text-slate-500">Forgot PIN?</button>
         </div>
       </form>
@@ -2207,7 +2207,7 @@
       <div id="gSection" class="hidden space-y-4 pt-2">
         <div class="vl-or"><span>OR</span></div>
         <button type="button" id="gLoginBtn" class="w-full py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold cursor-pointer flex items-center justify-center gap-2.5"><span class="vl-g" aria-hidden="true">G</span>Continue with Google</button>
-        <p class="text-[11px] text-slate-400 text-center">For accounts with Google Login turned on</p>
+        <p class="text-[11px] text-slate-400 text-center">Opens or creates your account. Anyone who can use this Google account can open it.</p>
       </div>
       <div class="vl-auth-foot grid grid-cols-2 gap-2 pt-3">
         <button type="button" id="loginGuideBtn" class="py-2 rounded-xl vl-card text-xs font-bold">View Guide</button>
@@ -4389,7 +4389,7 @@
           if(k==='ok'){state.auth={...state.auth,recSeen:true};saveAuth();m.remove();if(done)done();}};
         document.body.appendChild(m);
       }
-      function setPin(pin){ state.auth={...state.auth, pinLen:String(pin).length, pinWrap:wrapWith(pin,DK)}; saveAuth(); }
+      function setPin(pin){ state.auth={...state.auth, pinLen:String(pin).length, pinWrap:wrapWith(pin,DK)}; delete state.auth.noPin; saveAuth(); }
       function unlockWith(secret, field){
         state.auth=readAuth()||state.auth;
         const dk=openWith(secret, state.auth?.[field]);
@@ -4424,7 +4424,7 @@
       function syncFromStorage(){
         if(!hadVault)return;
         if(DK&&!localStorage.getItem(DKS)){ lockVault(); return; }
-        if(!vaultOn()){ rememberKey(null); forgetState(); hadVault=false; state.auth=null; renderAll(); showAuth('signup'); return; }
+        if(!vaultOn()){ rememberKey(null); forgetState(); hadVault=false; state.auth=null; renderAll(); showAuth('login'); return; }
         if(DK && (localStorage.getItem('vl41_rev')||'')!==myRev){
           const raw=localStorage.getItem(VAULT+K.TX);
           if(raw && !unseal(DK,raw)){ lockVault(); return; }
@@ -4673,25 +4673,32 @@
       /* Auth: no account → create one; account → log in. Home is never open without an account. */
       const hasAccount=()=>!!(state.auth&&(state.auth.pinWrap||state.auth.pin));
       function showAuth(mode){
-        const signup=mode==='signup'||!hasAccount();
+        const signup=mode==='signup', none=!hasAccount();
         loginForm.classList.toggle('hidden',signup); signupForm.classList.toggle('hidden',!signup); resetPinForm.classList.add('hidden');
-        showSignupBtn.classList.add('hidden'); backToLoginFromSignup.classList.add('hidden');
+        showSignupBtn.classList.toggle('hidden',!none); showResetBtn.classList.toggle('hidden',none); backToLoginFromSignup.classList.toggle('hidden',!signup); gSection.style.display=signup?'none':'';
         authGreet.textContent=signup?'Welcome':'Welcome back,';
         authWelcomeName.textContent=signup?'Create your account':state.userName;
         authHintLine.textContent=!signup&&pinLength()<6?'Enter your old 4-digit PIN. You will then set a 6-digit one.':signup?'Set your name and a 6-digit PIN to start':'Enter your PIN to unlock VaultLedger';
         authProfileIcon.classList.toggle('hidden',signup);
+        applyNoPin(!signup&&!!state.auth?.noPin);
+        if(none&&!signup){ authGreet.textContent='Welcome to'; authWelcomeName.textContent='VaultLedger'; authHintLine.textContent='Log in with your PIN or Google account'; authProfileIcon.classList.add('hidden'); }
         loginPinInp.value=''; loginErr.classList.add('hidden');
         if(signup)renderDoodles('signupDoodles','signupAvatarInp','🦸');
         document.querySelectorAll('.vl-modal.open').forEach(m=>m.classList.remove('open'));
         authScreen.classList.remove('hidden');
       }
+      function applyNoPin(on){
+        loginPinInp.classList.toggle('hidden',on); loginPinInp.required=!on; showResetBtn.textContent=on?'Use recovery code':'Forgot PIN?';
+        document.querySelector('#gSection .vl-or').classList.toggle('hidden',on);
+        if(on)authHintLine.textContent='Tap Continue with Google to open';
+      }
       function enterApp(){
         _backupSkip=false; authScreen.classList.add('hidden'); syncProfileUI(); commit(); renderAll(); setTimeout(shrinkStored,600); (pinLength()<6?askLongerPin():(state.auth&&state.auth.recSeen?maybeOfferTour():(document.getElementById('recModal')||showRecovery(setRecovery(),maybeOfferTour))));
       }
-      showSignupBtn.onclick=()=>{signupForm.reset();renderDoodles('signupDoodles','signupAvatarInp','🦸');loginForm.classList.add('hidden');signupForm.classList.remove('hidden');resetPinForm.classList.add('hidden');};
+      showSignupBtn.onclick=()=>{signupForm.reset();showAuth('signup');};
       showResetBtn.onclick=()=>{authGreet.textContent='Forgot PIN';authHintLine.textContent='Enter your hint or recovery code to set a new PIN';resetPinForm.reset();loginForm.classList.add('hidden');signupForm.classList.add('hidden');resetPinForm.classList.remove('hidden');};
-      backToLoginFromSignup.onclick=()=>{signupForm.classList.add('hidden');loginForm.classList.remove('hidden');};
-      backToLoginFromReset.onclick=()=>{authGreet.textContent='Welcome back,';authHintLine.textContent='Enter your PIN to unlock VaultLedger';resetPinForm.classList.add('hidden');loginForm.classList.remove('hidden');};
+      backToLoginFromSignup.onclick=()=>showAuth('login');
+      backToLoginFromReset.onclick=()=>{authGreet.textContent='Welcome back,';authHintLine.textContent='Enter your PIN to unlock VaultLedger';applyNoPin(!!state.auth?.noPin);resetPinForm.classList.add('hidden');loginForm.classList.remove('hidden');};
       loginGuideBtn.onclick=()=>{infoTitle.textContent='User Guide';infoBody.innerHTML='<p>1. 100% local private vault.</p><p>2. Keep your PIN hint and recovery code safe and private.</p><p>3. Use bottom tab bar &amp; floating + button.</p>';infoModal.classList.add('open');};
       loginSupportBtn.onclick=()=>{infoTitle.textContent='Help & Support';infoBody.innerHTML='<p>For help, contact the person who shared VaultLedger with you. The User Guide explains each feature.</p>';infoModal.classList.add('open');};
 
@@ -4708,7 +4715,7 @@
       function attemptPinLogin(){
         const need=pinLength(); const val=loginPinInp.value.replace(/\D/g,'').slice(0,need); loginPinInp.value=val;
         if(val.length<need){loginErr.classList.add('hidden');return;}
-        if(!hasAccount()){ showAuth('signup'); return; }
+        if(!hasAccount()){ loginPinInp.value=''; loginErr.textContent='No account on this phone yet. Continue with Google or create one.'; loginErr.classList.remove('hidden'); return; }
         if(waitSecs()){loginPinInp.value='';loginErr.textContent='⚠ '+waitText(waitSecs());loginErr.classList.remove('hidden');return;}
         if(unlockVault(val)){
           noteOk();
@@ -5941,14 +5948,14 @@
         cropModal.classList.remove('open'); profPhotoInp.value=''; toast('Photo saved');
       };
       profPhotoInp.onchange=(e)=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>openCropper(r.result,'prof');r.readAsDataURL(f);};
-      openEditProfileModalBtn.onclick=()=>{profNameInp.value=state.userName;profCurPinInp.value='';profHintCheckInp.value='';profNewPinInp.value='';profConfirmPinInp.value='';renderDoodles('profDoodles','profAvatarInp',(state.auth&&state.auth.avatar)||'🦸');profileEditModal.classList.add('open');};
+      openEditProfileModalBtn.onclick=()=>{[profCurPinInp,profHintCheckInp].forEach(x=>x.classList.toggle('hidden',!!state.auth?.noPin));profNameInp.value=state.userName;profCurPinInp.value='';profHintCheckInp.value='';profNewPinInp.value='';profConfirmPinInp.value='';renderDoodles('profDoodles','profAvatarInp',(state.auth&&state.auth.avatar)||'🦸');profileEditModal.classList.add('open');};
       profileEditForm.onsubmit=(e)=>{
         e.preventDefault();
         if(state.profTab==='info'){state.userName=profNameInp.value.trim();localStorage.setItem(K.USER,state.userName);state.auth={...(state.auth||{}),userName:state.userName,avatar:profAvatarInp.value};saveAuth();toast('Profile updated');}
         else{
           if(!/^\d{6}$/.test(profNewPinInp.value)||profNewPinInp.value!==profConfirmPinInp.value)return toast('Enter matching 6-digit PIN');
           if(blocked())return;
-          const ok=(profCurPinInp.value&&openWith(profCurPinInp.value,state.auth.pinWrap))||(profHintCheckInp.value&&openWith(hintNorm(profHintCheckInp.value),state.auth.hintWrap))||(profHintCheckInp.value&&openWith(recNorm(profHintCheckInp.value),state.auth.recWrap));
+          const ok=state.auth.noPin||(profCurPinInp.value&&openWith(profCurPinInp.value,state.auth.pinWrap))||(profHintCheckInp.value&&openWith(hintNorm(profHintCheckInp.value),state.auth.hintWrap))||(profHintCheckInp.value&&openWith(recNorm(profHintCheckInp.value),state.auth.recWrap));
           if(!ok){noteFail();return toast('Enter current PIN, hint or recovery code');}
           noteOk();
           setPin(profNewPinInp.value);toast('PIN updated');}
@@ -5962,12 +5969,14 @@
         m.innerHTML=`<div class="vl-modal-box space-y-3"><div class="vl-sheet-handle"></div><div class="flex items-center justify-between"><h3 class="text-base font-extrabold">${hint?'Change PIN hint':'New recovery code'}</h3><button type="button" data-x class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold border-0">&times;</button></div><p class="text-xs text-slate-400">${hint?'Use a secret only you know, not your name or birth date.':'The new code replaces the old one. Older backups still open with the old code.'}</p><form class="space-y-2.5"><input data-pin type="password" inputmode="numeric" maxlength="6" required placeholder="Current PIN" class="${inp}">${hint?`<input data-hint required minlength="6" placeholder="New PIN hint (6+ characters)" class="${inp}">`:''}<button type="submit" class="w-full py-3 rounded-2xl vl-hero text-white text-sm font-bold border-0">${hint?'Save hint':'Show my code'}</button></form></div>`;
         m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove();};
         m.querySelector('form').onsubmit=e=>{e.preventDefault(); if(blocked())return;
-          if(!openWith(m.querySelector('[data-pin]').value,state.auth.pinWrap)){noteFail();return toast('Wrong PIN');}
+          if(!state.auth.noPin&&!openWith(m.querySelector('[data-pin]').value,state.auth.pinWrap)){noteFail();return toast('Wrong PIN');}
           noteOk();
-          if(hint){const h=hintNorm(m.querySelector('[data-hint]').value); if(h.length<6)return toast('Use at least 6 characters'); state.auth={...state.auth,hintWrap:wrapWith(h,DK)};saveAuth();m.remove();toast('PIN hint changed');}
+          if(hint){const h=hintNorm(m.querySelector('[data-hint]').value); if(h.length<6)return toast('Use at least 6 characters'); const np=!!state.auth.noPin; state.auth={...state.auth,hintWrap:wrapWith(h,DK),hintSet:true};saveAuth();m.remove();toast(np?'Backup hint saved':'PIN hint changed'); _sig={folder:'',drive:''}; queueResave();}
           else{m.remove();showRecovery(setRecovery());}
         };
         document.body.appendChild(m);
+        if(state.auth?.noPin){const x=m.querySelector('[data-pin]'); x.required=false; x.classList.add('hidden');
+          if(hint){ m.querySelector('h3').textContent=state.auth.hintSet?'Change backup hint':'Set backup hint'; m.querySelector('[data-hint]').placeholder='Backup hint (6+ characters)'; m.querySelector('[type=submit]').textContent='Save hint'; } }
       }
       recCodeRow.onclick=()=>{profileEditModal.classList.remove('open');askSecure('code');}; pinHintRow.onclick=()=>{profileEditModal.classList.remove('open');askSecure('hint');};
 
@@ -6101,7 +6110,14 @@
         document.body.appendChild(m);
       }
       /* a brand new account: the first backup waits for another day, so an empty vault never replaces good files */
+      /* Google-created accounts have no hint: offer one, once, so backup files also open without Google */
+      function offerHint(){
+        if(!state.auth?.noPin||state.auth.hintSet||state.auth.hintAsked)return;
+        state.auth={...state.auth,hintAsked:true}; saveAuth();
+        vlAsk('Set a backup hint?',"It opens your backup files if you can't use Google.",'Set hint',()=>askSecure('hint'));
+      }
       async function afterFolder(first){
+        setTimeout(offerHint,400);
         localStorage.setItem(K.BACKUP_ON,'true');
         if(first&&!hasData()){ localStorage.setItem(BK_HOLD,todayISO()); renderAll(); return toast('Folder selected. Backups start from tomorrow'); }
         const r=hasData()?await writeBackup():''; renderAll(); toast(r==='folder'?'Backup saved to your folder':'Folder selected');
@@ -6169,7 +6185,7 @@
       const keyRead=async id=>id?JSON.parse(await (await gApi(`drive/v3/files/${id}?alt=media`)).text()):null;
       async function keyWrite(){
         if(!DK)return;
-        const id=await keyId(), json=JSON.stringify({v:1,key:b64(DK),auth:readAuth()||state.auth,user:state.userName});
+        const id=await keyId(), json=JSON.stringify({v:1,key:b64(DK),auth:{...(readAuth()||state.auth),recSeen:true},user:state.userName});
         if(id)return gApi(`upload/drive/v3/files/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:json});
         const b='vl'+Date.now(), body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:KEYFILE,parents:['appDataFolder']})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${json}\r\n--${b}--`;
         await gApi('upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});
@@ -6188,7 +6204,8 @@
       async function gSignIn(){
         await gToken();
         const kf=await keyRead(await keyId());
-        if(!kf)return toast('Google Login is not set up yet. Log in with PIN, then turn it on in Profile');
+        if(!kf&&hasAccount())return toast('Google Login is off for this account. Log in with PIN, then turn it on in Profile');
+        if(!kf)return gSignUp();
         const key=unb64(kf.key), fresh=!hasAccount();
         if(!fresh){
           const raw=localStorage.getItem(VAULT+K.TX);
@@ -6207,6 +6224,20 @@
           importBackup(await (await gApi(`drive/v3/files/${f.id}?alt=media`)).text());
         }
       }
+      async function gSignUp(){
+        const me=(await (await gApi('drive/v3/about?fields=user(emailAddress,displayName)')).json()).user||{};
+        const older=(await driveFiles(await driveFolder())).length;
+        state.userName=(me.emailAddress||'').split('@')[0]||me.displayName||'Vault User';
+        state.auth={userName:state.userName,avatar:'🦸'}; localStorage.setItem(K.USER,state.userName);
+        const secret=()=>b64(nacl.randomBytes(32));
+        createVault(secret(),secret());
+        state.auth={...state.auth,pinLen:6,noPin:true}; saveAuth();
+        localStorage.setItem(GLOGIN,'true');
+        /* older backups in this Drive are left alone until the user restores them or turns Drive backup on */
+        if(older)localStorage.removeItem(DRIVE_ON); else localStorage.setItem(DRIVE_ON,'true');
+        renderDrive(); enterApp(); await keyWrite();
+        if(older)toast('Older backup found. Profile → Restore from Drive');
+      }
       const driveFail=e=>toast(e?.message||'Google Drive backup failed');
       async function driveConnect(){
         await gToken(); localStorage.setItem(DRIVE_ON,'true'); renderDrive();
@@ -6221,6 +6252,7 @@
       gdRestoreBtn.onclick=()=>{ if(needId())return; driveRestore().then(()=>{localStorage.setItem(DRIVE_ON,'true');renderDrive();}).catch(driveFail); };
       glBtn.onclick=()=>{ if(needId())return;
         if(!localStorage.getItem(GLOGIN))return vlAsk('Turn on Google Login?','You can open the app with your Google account without a PIN. Anyone who can use that account, including on this phone, can then open your data.','Turn on',()=>gLoginOn().catch(driveFail));
+        if(state.auth?.noPin)return toast('Set a PIN first: Edit Profile, then Set PIN');
         vlAsk('Turn off Google Login?','You will need your PIN to log in.','Turn off',()=>gLoginOff().catch(driveFail)); };
       gLoginBtn.onclick=()=>gSignIn().catch(driveFail);
       renderDrive();
@@ -6295,7 +6327,7 @@
         if(r==='cancel')return toast('No folder chosen');
         if(first&&!hasData())return afterFolder(true);
         if(localStorage.getItem(K.BACKUP_ON)==='true'&&hasData())await writeBackup();
-        renderAll(); toast(`Folder selected: ${localStorage.getItem(K.BACKUP_LABEL)}`);
+        renderAll(); toast(`Folder selected: ${localStorage.getItem(K.BACKUP_LABEL)}`); offerHint();
       };
       /* ===== Guided tour: shown once per account ===== */
       const tour = { on:false, i:0, run:0, el:null };
@@ -7080,7 +7112,7 @@
       }
       applyTheme(); syncProfileUI(); renderAll();
       if(hasAccount()&&_hasValidSession&&DK){ authScreen.classList.add('hidden'); commit(); renderAll(); if(pinLength()<6)askLongerPin(); else maybeOfferTour(); }
-      else { if(vaultOn()){ rememberKey(null); forgetState(); renderAll(); } showAuth(hasAccount()?'login':'signup'); }
+      else { if(vaultOn()){ rememberKey(null); forgetState(); renderAll(); } showAuth('login'); }
       setTimeout(()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); }, 5000);
       window.addEventListener('error',()=>{ const sp=document.getElementById('splashScreen'); if(sp)sp.classList.add('is-done'); });
     })();
